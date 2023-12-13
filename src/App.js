@@ -1,25 +1,44 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
+import { useRoutes } from "react-router-dom";
+import routes from "./routes";
+import theme from "./theme";
+import { ThemeProvider } from "@mui/material/styles";
+import { Grow, IconButton } from "@mui/material";
+import { Close } from "@mui/icons-material";
+import Loading from "./components/layouts/Loading";
+import { get } from "./API/API";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+	const [loading, setLoading] = useState(false);
+  const [isMobile, setIsMobile] = useState(getIsMobile());
+	const [web, setWeb] = useState([]);
+
+	function getIsMobile() {
+        return window.innerWidth < 1024;
+    }
+
+
+  useEffect(() => {
+    const obtenir = async () => {
+      const { result } = await get("web");
+      setWeb(result);
+      setLoading(false);
+    };
+    obtenir();
+  }, []);
+
+
+
+	const routing = useRoutes(routes(isMobile, web));
+
+
+
+	return (
+		<ThemeProvider theme={theme}>
+      {routing}
+			{/* <Loading loading={loading}>{routing}</Loading> */}
+		</ThemeProvider>
+	);
 }
 
 export default App;

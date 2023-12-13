@@ -1,0 +1,146 @@
+import React, { useCallback, useEffect, useState } from "react";
+import Page from "../../components/layouts/Page";
+import { useParams } from "react-router-dom";
+import { get } from "../../API/API";
+import { Box, Card, CardContent, Container, Grid, Typography } from "@mui/material";
+import Caixa from "../../components/utils/Caixa";
+import { motion, AnimatePresence } from "framer-motion";
+import Posts from "../../components/utils/Posts";
+
+function Pagina(props) {
+
+	const [loading, setLoading] = useState(false);
+    const [pagines, setPagines] = useState([]);
+    const [posts, setPosts] = useState([]);
+    const [pages, setPages] = useState([]);
+    const { name } = useParams();
+
+    const [width, setWidth] = useState(100);
+	const div = useCallback((node) => {
+		if (node !== null) {
+			setWidth(node.getBoundingClientRect().width);
+		}
+	}, []);
+
+    useEffect(() => {
+        const obtenir = async () => {
+            const { result, message } = await get("menu/" + name);
+            setPagines(result);
+        };
+        obtenir();
+
+        const obtenirPosts = async () => {
+            try {
+				setLoading(true);
+                const { result, message } = await get("posts/" + name);
+                setPosts(result);
+			} catch (err) {
+				console.log(err);
+			} finally {
+				setLoading(false);
+			}
+        }
+        obtenirPosts();
+
+        const obtenirPages = async () => {
+            const { result, message } = await get("pages/" + name);
+            setPages(result);
+        }
+        obtenirPages();
+      }, []);
+	
+	function getGridSize(size) {
+        switch (size) {
+            case "1":
+                return 4;
+            case "2":
+                return 6;
+            case "3":
+                return 12;
+            default: 
+                return 4
+        }
+    }
+
+
+    
+	return (
+		<Page title="ADBerguedà" timeout={3000} padding={10} paddingTop={60}>
+			<Box 
+                display='flex' 
+                position={'relative'} 
+                height={'90vh'} 
+                width={'100%'} 
+                margin={'auto'} 
+                sx={{
+                    backgroundColor: "white",
+                    backgroundImage: `url(`+pages?.image_background?.url+`)`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center"
+                }}
+            >
+                <Container sx={{maxWidth: '1200px'}}>
+                    <Grid 
+                        container 
+                        spacing={2} 
+                        sx={{
+                            
+                            padding: "100px 0"
+                        }}
+                    >
+                        <Grid item md={6} xs={12} sx={{height:'100%'}}>
+                            <Box ref={div} width={'100%'} height={'100%'}>
+                                        {pages.left_content != "" ? 
+                                            <motion.div
+                                                className="box"
+                                                initial={{ opacity: 0, scale: 1, x:-200 }}
+                                                animate={{ opacity: 1, scale: 1, x: 0 }}
+                                                transition={{
+                                                    duration: 0.8,
+                                                    delay: 0.1,
+                                                    ease: [0, 0.71, 0.2, 1.01]
+                                                }}
+                                            >
+                                                <Card sx={{height: '530px', overflow: 'scroll'}} variant="outlined">
+                                                    <CardContent>
+                                                        <Typography
+                                                            dangerouslySetInnerHTML={{ __html: pages.left_content }}
+                                                        ></Typography>
+                                                    </CardContent>
+                                                </Card> 
+                                            </motion.div>
+                                            :
+                                            <Posts posts={posts} width={width} loading={loading}/>
+                                        }
+                            </Box>
+                        </Grid>
+                        <Grid item md={6} xs={12}>
+                            <motion.div
+                                className="box"
+                                initial={{ opacity: 0, scale: 0.5 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{
+                                    duration: 0.8,
+                                    delay: 0.1,
+                                    ease: [0, 0.71, 0.2, 1.01]
+                                }}
+                            >
+                                <Grid container spacing={1}>
+                                    {pagines?.map((pagina, index) => {
+                                        return (
+                                            <Grid key={index} item md={getGridSize(pagina?.size)} xs={getGridSize(pagina?.size)}>
+                                                <Caixa data={pagina} pages={pages}/>
+                                            </Grid>
+                                        )
+                                    })}
+                                </Grid>
+                            </motion.div>
+                        </Grid>
+                    </Grid>
+                </Container>
+            </Box>
+		</Page>
+	);
+}
+
+export default Pagina;

@@ -1,0 +1,172 @@
+import React, { useCallback, useEffect, useState } from "react";
+import Page from "../../components/layouts/Page";
+import { useParams } from "react-router-dom";
+import { get } from "../../API/API";
+import { Box, Card, CardContent, Container, Grid, Link, Typography } from "@mui/material";
+import Caixa from "../../components/utils/Caixa";
+import { motion, AnimatePresence } from "framer-motion";
+import Posts from "../../components/utils/Posts";
+
+function TerceraPagina(props) {
+
+	const [loading, setLoading] = useState(true);
+    const [pagines, setPagines] = useState([]);
+    const [posts, setPosts] = useState([]);
+    const [pages, setPages] = useState([]);
+    const { name, id, desc } = useParams();
+
+    const [width, setWidth] = useState(100);
+	const div = useCallback((node) => {
+		if (node !== null) {
+			setWidth(node.getBoundingClientRect().width);
+		}
+	}, []);
+
+    const variants = {
+		hidden: { opacity: 0, x: 0, y: 50 },
+		enter: { opacity: 1, x: 0, y: 0 },
+		exit: { opacity: 0, x: 0, y: -100 },
+	};
+
+    useEffect(() => {
+        const obtenir = async () => {
+            const { result, message } = await get("menu/" + desc);
+            setPagines(result);
+            setLoading(false);
+        };
+        obtenir();
+
+        const obtenirPosts = async () => {
+            const { result, message } = await get("posts/" + desc);
+            setPosts(result);
+        }
+        obtenirPosts();
+
+        const obtenirPages = async () => {
+            const { result, message } = await get("pages/" + desc);
+            setPages(result);
+        }
+        obtenirPages();
+      }, []);
+	
+	function getGridSize(size) {
+        switch (size) {
+            case "1":
+                return 4;
+            case "2":
+                return 6;
+            case "3":
+                return 12;
+            default: 
+                return 4
+        }
+    }
+
+
+    
+	return (
+		<Page title="ADBerguedà" timeout={3000} padding={10} paddingTop={60}>
+			<Box 
+                display='flex' 
+                position={'relative'} 
+                height={'90vh'} 
+                width={'100%'} 
+                margin={'auto'} 
+                sx={{
+                    backgroundColor: "#eaeaea",
+                    backgroundImage: `url(`+pages?.image_background?.url+`)`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    overflowY: 'auto'
+                }}
+            >
+                <Container sx={{maxWidth: '1200px'}}>
+                    <Grid 
+                        container 
+                        spacing={2} 
+                        sx={{
+                            maxWidth: (pages.content == "" ? '800px' : "100%"),
+                            margin: 'auto',
+                            padding: "100px 0"
+                        }}
+                    >
+                        {pages.content == "" ? 
+                            <>
+                                <Grid item md={12} xs={12} >
+                                    <Box sx={{background: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '10px'}}>
+                                        <Typography variant="h2" fontSize={'24px'} fontWeight={800} textAlign={'center'}>{pages.name}</Typography>
+                                    </Box>
+                                </Grid>
+                                {pagines.map((pagina, index) => {
+                                    return (
+                                        <Grid item md={6} xs={12}>
+                                            <Box
+                                                sx={{
+                                                    display: 'flex',
+                                                    background: 'white',
+                                                    cursor: 'pointer',
+                                                    background: 'white',
+                                                    height: '150px'
+                                                }}
+                                            >
+                                                <Link href={(pagina?.external_link == "" ? pages?.slug+'/'+pagina?.url : pagina.external_link)}  mx={2} display={'flex'} padding={'10px'} sx={{textDecoration: 'none', margin: '0 !important', width: '100%'}}>
+                                                    <img src={pagina.image} alt="image" style={{width: '130px', height: '130px'}}/>
+                                                    <Box
+                                                        sx={{
+                                                            marginLeft: '10px'
+                                                        }}
+                                                    >
+                                                        <Typography variant="h3" height={'40px'} fontSize={'14px'} color={'#575757'} fontWeight={800}>{pagina.name}</Typography>
+                                                        <Typography
+                                                            fontSize={'12px'}
+                                                            width={'100%'}
+                                                            dangerouslySetInnerHTML={{ __html: pagina.description }}
+                                                        ></Typography>
+                                                    </Box>
+                                                </Link>
+                                            </Box>
+                                        </Grid>
+                                    )
+                                })}
+                            </>
+                            :
+                            <>
+                                <Box sx={{background: 'white'}}>
+                                    {pages?.image_header != null ? <img src={pages.image_header} alt="image_header" style={{width: '100%', objectFit: 'cover'}}/> : <></>}
+                                    {pages?.name != "" ? <Typography variant="h3" fontSize={'24px'} margin={'20px 0px'} padding={'40px 20px 0'} color={'#575757'} fontWeight={800}>{pages.name}</Typography> : <></>}
+                                    <Grid container sx={{position: 'relative'}}>
+                                        <Grid item md={8} xs={12}>
+                                            <Typography
+                                                padding={2}
+                                                dangerouslySetInnerHTML={{ __html: pages.content }}
+                                            ></Typography>
+                                        </Grid>
+                                        {pages?.image_right != null ? 
+                                            <Grid item md={4} xs={12}>
+                                                <img 
+                                                    src={pages.image_right} 
+                                                    alt="image_header" 
+                                                    style={{
+                                                        display: 'block', 
+                                                        position: 'absolute',
+                                                        right: '50px',
+                                                        width: '200px',
+                                                        height: '200px',
+                                                        borderRadius: '50%'
+                                                    }}
+                                                />
+                                            </Grid> :
+                                            <></>
+                                        }
+                                    </Grid>
+                                </Box>
+                            </>
+                        }
+                    </Grid>
+                </Container>
+            </Box>
+		</Page>
+	);
+}
+
+export default TerceraPagina;
