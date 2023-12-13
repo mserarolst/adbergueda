@@ -6,12 +6,11 @@ import { useNavigate } from 'react-router';
 // import { ReactComponent as LogoIcon } from "../../components/elements/LogoIcon";
 import SearchIcon from '@mui/icons-material/Search';
 import { motion, AnimatePresence } from "framer-motion";
-
+import '../../App.css';
 const Menu = (props) => {
 
 	const navigate = useNavigate();
 	const [selectedTab, setSelectedTab] = useState(null);
-
 
 	return (
 		<header 
@@ -28,10 +27,26 @@ const Menu = (props) => {
 			<Box sx={{display: "flex",  alignItems: 'center'}}>
 				{props.menu?.map((item, index) => {
 					return (
-						<Link href={'/'+item.slug}  mx={2} display={'flex'} sx={{textDecoration: 'none'}}> 
+						<Link key={index} href={'/'+item.slug}  mx={2} display={'flex'} sx={{textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center'}}> 
 							<Typography variant="menu">{item.name}</Typography>
-							{item.id === selectedTab ? (
-								<motion.div className="underline" layoutId="underline" />
+							{('/'+item.slug) === window.location.pathname ? (
+								<motion.div
+									className="box"
+									initial={{ width: 0 }}
+									animate={{ width: 50, backgroundColor: item.color, height: 2, display: 'flex', justifyContent: 'center', position: 'absolute', bottom: -3 }}
+								>
+									{/* <Box 
+										sx={{
+											position: 'absolute',
+											right: 0,
+											left: 0,
+											bottom: "-1px",
+											width: '100%',
+											height: '1px',
+											backgroundColor: item.color
+										}}
+									></Box> */}
+								</motion.div>
 							) : null}
 						</Link>
 					)

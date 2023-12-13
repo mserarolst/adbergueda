@@ -88,7 +88,7 @@ function Pagina(props) {
                             padding: "100px 0"
                         }}
                     >
-                        <Grid item md={6} xs={12} sx={{height:'100%'}}>
+                        <Grid item md={6} xs={12} sx={{height:'482px'}}>
                             <Box ref={div} width={'100%'} height={'100%'}>
                                         {pages.left_content != "" ? 
                                             <motion.div
@@ -101,7 +101,7 @@ function Pagina(props) {
                                                     ease: [0, 0.71, 0.2, 1.01]
                                                 }}
                                             >
-                                                <Card sx={{height: '530px', overflow: 'scroll'}} variant="outlined">
+                                                <Card sx={{height: '466px', overflow: 'scroll'}} variant="outlined">
                                                     <CardContent>
                                                         <Typography
                                                             dangerouslySetInnerHTML={{ __html: pages.left_content }}

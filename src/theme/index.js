@@ -104,12 +104,12 @@ const theme = createTheme({
 			fontWeight: 500,
 		},
 		h3: {
-			fontSize: "2.5rem",
+			fontSize: "20px",
 			fontFamily: "Montserrat",
 			textTransform: "unset",
 			color: "#000",
 			[breakpoints.down("sm")]: {
-				fontSize: "2rem",
+				fontSize: "1rem",
 			},
 		},
 		h4: {

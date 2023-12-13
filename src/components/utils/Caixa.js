@@ -23,7 +23,7 @@ export default function Caixa({ data, pages }) {
                 cursor: 'pointer'
             }}
         >
-            <Link href={data?.external_link == null ? '/'+pages?.slug+'/'+data?.url : data.external_link} target={data?.external_link == null ? "_self" : "__blank"}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
+            <Link href={data?.external_link == "" || data?.external_link == null ? '/'+pages?.slug+'/'+data?.url : data.external_link} target={data?.external_link == null ? "_self" : "__blank"}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
                 <img src={data?.icon} style={{width: '65px', height: '65px'}}/>
                 <Typography variant="body1" color={"#fff"} textAlign={'center'}>{data?.name}</Typography>
             </Link>

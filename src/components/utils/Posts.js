@@ -9,14 +9,37 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/pagination';
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
 
 export default function Posts({ posts, width, loading }) {
     
+    const [selected, setSelected] = useState(0);
+    const delay = 6000;
+    const timeoutRef = useRef(null);
+
+    function resetTimeout() {
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+        }
+    }
+
+    useEffect(() => {
+        resetTimeout();
+        timeoutRef.current = setTimeout(
+        () =>
+            setSelected((prevIndex) =>
+                prevIndex === posts.length - 1 ? 0 : prevIndex + 1
+            ),
+        delay
+        );
+
+        return () => {
+        resetTimeout();
+        };
+    }, [selected]);
     
-	return (
-            
-                    
+	return (        
             <Box height={'100%'} position={'relative'}>
                 
                 {
@@ -33,44 +56,55 @@ export default function Posts({ posts, width, loading }) {
                         }}
                     >
                         <Box style={{ border: "1px solid #EEEEEC" }}>
-                            <Skeleton height={500} variant="rectangular" animation="wave" sx={{ bgcolor: 'grey.600', border: 'none' }}/>
+                            <Skeleton height={466} variant="rectangular" animation="wave" sx={{ bgcolor: 'grey.600', border: 'none' }}/>
                         </Box>
                     </motion.div> 
                     :
-                    posts.map((post, index) => {
+                    <motion.div initial={false} animate={{ opacity: 1 }} >
+                    {posts.map((post, index) => {
                         return (
+                            
                                 
                                 <Box
                                     style={{
                                         backgroundImage: `url(`+post.image+`)`,
                                         backgroundSize: "cover",
                                         backgroundPosition: "center",
-                                        height: "500px",
+                                        height: "100%",
                                         backgroundColor: 'white',
                                         position: 'absolute',
                                         top: 0,
                                         left: 0,
                                         width: width,
-                                        
+                                        opacity: (selected == index ? 1 : 0),
+                                        transition: ".2s"
                                     }}
                                     key={index}
                                 >
                                     <Box
                                         sx={{
-                                            backgroundColor: 'white',
+                                            backgroundColor: '#00000099',
                                             position: 'absolute',
                                             bottom: 0,
-                                            height: '100px',
-                                            width: '100%'
+                                            width: '100%',
+                                            overflow: 'hidden'
                                         }}
                                     >
-                                        <Typography variant="body1">
-                                            {post.title}
-                                        </Typography>
+                                        <Box padding={'20px'}>
+                                            <Typography variant="h3" color={'white'}>
+                                                {post.title}
+                                            </Typography>
+                                            <Typography variant="body1" color={'white'}>
+                                                {post.description?.substring(0, 100) + "..."}
+                                            </Typography>
+                                        </Box>
                                     </Box>
                                 </Box>
                         )
-                })}
+                    
+                    })}
+                    </motion.div>
+                }
             </Box>
             
 

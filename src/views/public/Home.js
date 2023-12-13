@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Page from "../../components/layouts/Page";
 import { get } from "../../API/API";
-import { Box, Card, CardContent, Grid, Typography } from "@mui/material";
+import { Box, Card, CardContent, Container, Grid, Typography } from "@mui/material";
 import Caixa from "../../components/utils/Caixa";
+import Posts from "../../components/utils/Posts";
+import { motion, AnimatePresence } from "framer-motion";
 
 function Home(props) {
 
@@ -11,19 +13,23 @@ function Home(props) {
     const [menu, setMenu] = useState([]);
     const [background, setBackground] = useState([]);
     const [posts, setPosts] = useState([]);
+    const [width, setWidth] = useState(100);
+	const div = useCallback((node) => {
+		if (node !== null) {
+			setWidth(node.getBoundingClientRect().width);
+		}
+	}, []);
 
     useEffect(() => {
         const obtenir = async () => {
             const { result, message } = await get("menu");
             setMenu(result);
-            setLoading(false);
         };
         obtenir();
 
         const obtenirPages = async () => {
             const { result, message } = await get("pages");
             setPages(result);
-            setLoading(false);
         };
         obtenirPages();
 
@@ -37,7 +43,6 @@ function Home(props) {
         const obtenirBackground = async () => {
             const { result, message } = await get("background");
             setBackground(result);
-            setLoading(false);
         };
         obtenirBackground();
     }, []);
@@ -74,19 +79,44 @@ function Home(props) {
                     overflowY: 'auto'
                 }}
             >
-                <Grid container spacing={2}>
-                    <Grid item md={6} xs={12}>
-                        <Grid container spacing={1} sx={{padding: 10}}>
-                            {menu?.map((pagina, index) => {
-                                return (
-                                    <Grid key={index} item md={getGridSize(pagina?.size)} xs={getGridSize(pagina?.size)}>
-                                        <Caixa data={pagina}/>
-                                    </Grid>
-                                )
-                            })}
+                <Container sx={{maxWidth: '1200px'}}>
+                    <Grid 
+                        container 
+                        spacing={2} 
+                        sx={{
+                            
+                            padding: "100px 0"
+                        }}
+                    >
+                        <Grid item md={6} xs={12} sx={{height:'482px'}}>
+                            <Box ref={div} width={'100%'} height={'100%'}>
+                                <Posts posts={posts} width={width} loading={loading}/>
+                            </Box>
+                        </Grid>
+                        <Grid item md={6} xs={12}>
+                            <motion.div
+                                className="box"
+                                initial={{ opacity: 0, scale: 0.5 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{
+                                    duration: 0.8,
+                                    delay: 0.1,
+                                    ease: [0, 0.71, 0.2, 1.01]
+                                }}
+                            >
+                                <Grid container spacing={1}>
+                                    {menu?.map((pagina, index) => {
+                                        return (
+                                            <Grid key={index} item md={getGridSize(pagina?.size)} xs={getGridSize(pagina?.size)}>
+                                                <Caixa data={pagina}/>
+                                            </Grid>
+                                        )
+                                    })}
+                                </Grid>
+                            </motion.div>
                         </Grid>
                     </Grid>
-                </Grid>
+                </Container>
             </Box>
         </Page>
     );
