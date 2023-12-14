@@ -5,6 +5,7 @@ import { Box, Card, CardContent, Container, Grid, Typography } from "@mui/materi
 import Caixa from "../../components/utils/Caixa";
 import Posts from "../../components/utils/Posts";
 import { motion, AnimatePresence } from "framer-motion";
+import Footer from "../../layouts/public/Footer";
 
 function Home(props) {
 
@@ -116,6 +117,7 @@ function Home(props) {
                             </motion.div>
                         </Grid>
                     </Grid>
+			        <Footer text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
                 </Container>
             </Box>
         </Page>

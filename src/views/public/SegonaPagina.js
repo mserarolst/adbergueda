@@ -6,6 +6,7 @@ import { Box, Card, CardContent, Container, Grid, Link, Typography } from "@mui/
 import Caixa from "../../components/utils/Caixa";
 import { motion, AnimatePresence } from "framer-motion";
 import Posts from "../../components/utils/Posts";
+import Footer from "../../layouts/public/Footer";
 
 function SegonaPagina(props) {
 
@@ -86,12 +87,12 @@ function SegonaPagina(props) {
                         spacing={2} 
                         sx={{
                             padding: "100px 0",
-                            maxWidth: (pages.content == "" ? '800px' : "100%"),
+                            maxWidth: (pages?.content == "" ? '800px' : "100%"),
                             margin: 'auto',
                             width: '100%'
                         }}
                     >
-                        {pages.content == "" ? 
+                        {pages?.content == "" ? 
                             <>
                                 <Grid item md={12} xs={12}>
                                     <Box sx={{background: 'white', height: '50px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
@@ -138,7 +139,7 @@ function SegonaPagina(props) {
                                         <Grid item md={8} xs={12}>
                                             <Typography
                                                 padding={2}
-                                                dangerouslySetInnerHTML={{ __html: pages.content }}
+                                                dangerouslySetInnerHTML={{ __html: pages?.content }}
                                             ></Typography>
                                         </Grid>
                                         {pages?.image_right != null ? 
@@ -164,6 +165,7 @@ function SegonaPagina(props) {
                         }
                     </Grid>
                 </Container>
+			    <Footer text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
             </Box>
 		</Page>
 	);

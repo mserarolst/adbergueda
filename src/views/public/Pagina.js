@@ -6,6 +6,7 @@ import { Box, Card, CardContent, Container, Grid, Typography } from "@mui/materi
 import Caixa from "../../components/utils/Caixa";
 import { motion, AnimatePresence } from "framer-motion";
 import Posts from "../../components/utils/Posts";
+import Footer from "../../layouts/public/Footer";
 
 function Pagina(props) {
 
@@ -76,7 +77,8 @@ function Pagina(props) {
                     backgroundColor: "white",
                     backgroundImage: `url(`+pages?.image_background?.url+`)`,
                     backgroundSize: "cover",
-                    backgroundPosition: "center"
+                    backgroundPosition: "center",
+                    overflowY: 'auto'
                 }}
             >
                 <Container sx={{maxWidth: '1200px'}}>
@@ -138,6 +140,7 @@ function Pagina(props) {
                         </Grid>
                     </Grid>
                 </Container>
+			    <Footer text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
             </Box>
 		</Page>
 	);

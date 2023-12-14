@@ -68,7 +68,6 @@ const DashboardLayout = (props) => {
 					</div>
 				</AnimatePresence>
 			</motion.div>
-			<Footer text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer}/>
 		</div>
 	);
 };

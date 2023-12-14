@@ -10,6 +10,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 
 export default function Posts({ posts, width, loading }) {
@@ -17,6 +18,7 @@ export default function Posts({ posts, width, loading }) {
     const [selected, setSelected] = useState(0);
     const delay = 6000;
     const timeoutRef = useRef(null);
+    const navigate = useNavigate();
 
     function resetTimeout() {
         if (timeoutRef.current) {
@@ -77,9 +79,12 @@ export default function Posts({ posts, width, loading }) {
                                         left: 0,
                                         width: width,
                                         opacity: (selected == index ? 1 : 0),
-                                        transition: ".2s"
+                                        zIndex: (selected == index ? 1 : 0),
+                                        transition: ".2s",
+                                        cursor: 'pointer'
                                     }}
                                     key={index}
+                                    onClick={() => { navigate('/noticia/' + post?.slug) }}
                                 >
                                     <Box
                                         sx={{

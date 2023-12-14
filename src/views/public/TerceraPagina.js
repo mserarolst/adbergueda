@@ -6,6 +6,7 @@ import { Box, Card, CardContent, Container, Grid, Link, Typography } from "@mui/
 import Caixa from "../../components/utils/Caixa";
 import { motion, AnimatePresence } from "framer-motion";
 import Posts from "../../components/utils/Posts";
+import Footer from "../../layouts/public/Footer";
 
 function TerceraPagina(props) {
 
@@ -85,16 +86,16 @@ function TerceraPagina(props) {
                         container 
                         spacing={2} 
                         sx={{
-                            maxWidth: (pages.content == "" ? '800px' : "100%"),
+                            maxWidth: (pages?.content == "" ? '800px' : "100%"),
                             margin: 'auto',
                             padding: "100px 0"
                         }}
                     >
-                        {pages.content == "" ? 
+                        {pages?.content == "" ? 
                             <>
                                 <Grid item md={12} xs={12} >
                                     <Box sx={{background: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '10px'}}>
-                                        <Typography variant="h2" fontSize={'24px'} fontWeight={800} textAlign={'center'}>{pages.name}</Typography>
+                                        <Typography variant="h2" fontSize={'24px'} fontWeight={800} textAlign={'center'}>{pages?.name}</Typography>
                                     </Box>
                                 </Grid>
                                 {pagines.map((pagina, index) => {
@@ -132,19 +133,19 @@ function TerceraPagina(props) {
                             :
                             <>
                                 <Box sx={{background: 'white'}}>
-                                    {pages?.image_header != null ? <img src={pages.image_header} alt="image_header" style={{width: '100%', objectFit: 'cover'}}/> : <></>}
-                                    {pages?.name != "" ? <Typography variant="h3" fontSize={'24px'} margin={'20px 0px'} padding={'40px 20px 0'} color={'#575757'} fontWeight={800}>{pages.name}</Typography> : <></>}
+                                    {pages?.image_header != null ? <img src={pages?.image_header} alt="image_header" style={{width: '100%', objectFit: 'cover'}}/> : <></>}
+                                    {pages?.name != "" ? <Typography variant="h3" fontSize={'24px'} margin={'20px 0px'} padding={'40px 20px 0'} color={'#575757'} fontWeight={800}>{pages?.name}</Typography> : <></>}
                                     <Grid container sx={{position: 'relative'}}>
                                         <Grid item md={8} xs={12}>
                                             <Typography
                                                 padding={2}
-                                                dangerouslySetInnerHTML={{ __html: pages.content }}
+                                                dangerouslySetInnerHTML={{ __html: pages?.content }}
                                             ></Typography>
                                         </Grid>
                                         {pages?.image_right != null ? 
                                             <Grid item md={4} xs={12}>
                                                 <img 
-                                                    src={pages.image_right} 
+                                                    src={pages?.image_right} 
                                                     alt="image_header" 
                                                     style={{
                                                         display: 'block', 
@@ -164,6 +165,7 @@ function TerceraPagina(props) {
                         }
                     </Grid>
                 </Container>
+			    <Footer text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
             </Box>
 		</Page>
 	);

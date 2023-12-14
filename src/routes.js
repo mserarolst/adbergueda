@@ -4,16 +4,18 @@ import Home from "./views/public/Home";
 import Pagina from "./views/public/Pagina";
 import SegonaPagina from "./views/public/SegonaPagina";
 import TerceraPagina from "./views/public/TerceraPagina";
+import Noticia from "./views/public/Noticia";
 
 const routes = (isMobile, web) => [
 	{
 		path: "/",
 		element: <PublicLayout isMobile={isMobile} web={web}/>,
 		children: [
-			{ path: "/", element: <Home isMobile={isMobile}/> },
+			{ path: "/", element: <Home isMobile={isMobile} web={web}/> },
 			{ path: "/:name", element: <Pagina isMobile={isMobile} web={web}/> },
 			{ path: "/:name/:id", element: <SegonaPagina isMobile={isMobile} web={web}/> },
 			{ path: "/:name/:id/:desc", element: <TerceraPagina isMobile={isMobile} web={web}/> },
+			{ path: "/noticia/:noticia", element: <Noticia isMobile={isMobile} web={web}/> },
 
 		],
 	},
