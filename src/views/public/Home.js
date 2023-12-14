@@ -90,12 +90,12 @@ function Home(props) {
                             padding: "100px 0"
                         }}
                     >
-                        <Grid item md={6} xs={12} sx={{height:'482px'}}>
+                        <Grid item md={6} xs={12} sx={{height:'482px'}} order={{ xs: 2, sm: 1 }}>
                             <Box ref={div} width={'100%'} height={'100%'}>
                                 <Posts posts={posts} width={width} loading={loading}/>
                             </Box>
                         </Grid>
-                        <Grid item md={6} xs={12}>
+                        <Grid item md={6} xs={12} order={{ xs: 1, sm: 2 }}>
                             <motion.div
                                 className="box"
                                 initial={{ opacity: 0, scale: 0.5 }}

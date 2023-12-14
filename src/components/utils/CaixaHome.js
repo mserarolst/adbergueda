@@ -26,7 +26,8 @@ export default function CaixaHome({ data, pages }) {
                 borderRadius: '10px',
                 cursor: 'pointer',
                 transform: 'scale('+scale+')',
-                transition: '.2s'
+                transition: '.2s',
+                overflow: 'hidden'
             }}
             onMouseEnter={onCaixa}
             onMouseLeave={outCaixa}
