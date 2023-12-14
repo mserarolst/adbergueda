@@ -1,12 +1,16 @@
 import { Box, Link, Typography } from "@mui/material";
 
 import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 export default function Caixa({ data, pages }) {
-    const variants = {
-		hidden: { opacity: 0, x: 0, y: 50 },
-		enter: { opacity: 1, x: 0, y: 0 },
-		exit: { opacity: 0, x: 0, y: -100 },
-	};
+    const [scale, setScale] = useState(1);
+
+    function onCaixa() {
+        setScale(1.03);
+    }
+    function outCaixa() {
+        setScale(1);
+    }
 	return (
             
         <Box 
@@ -20,8 +24,12 @@ export default function Caixa({ data, pages }) {
                 flexDirection: 'column',
                 height: '150px',
                 borderRadius: '10px',
-                cursor: 'pointer'
+                cursor: 'pointer',
+                transform: 'scale('+scale+')',
+                transition: '.2s'
             }}
+            onMouseEnter={onCaixa}
+            onMouseLeave={outCaixa}
         >
             <Link href={data?.external_link == "" || data?.external_link == null ? '/'+pages?.slug+'/'+data?.url : data.external_link} target={data?.external_link == null ? "_self" : "__blank"}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
                 <img src={data?.icon} style={{width: '65px', height: '65px'}}/>

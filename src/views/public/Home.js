@@ -6,6 +6,7 @@ import Caixa from "../../components/utils/Caixa";
 import Posts from "../../components/utils/Posts";
 import { motion, AnimatePresence } from "framer-motion";
 import Footer from "../../layouts/public/Footer";
+import CaixaHome from "../../components/utils/CaixaHome";
 
 function Home(props) {
 
@@ -109,7 +110,7 @@ function Home(props) {
                                     {menu?.map((pagina, index) => {
                                         return (
                                             <Grid key={index} item md={getGridSize(pagina?.size)} xs={getGridSize(pagina?.size)}>
-                                                <Caixa data={pagina}/>
+                                                <CaixaHome data={pagina}/>
                                             </Grid>
                                         )
                                     })}

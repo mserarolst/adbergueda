@@ -91,7 +91,7 @@ function Pagina(props) {
                         }}
                     >
                         <Grid item md={6} xs={12} sx={{height:'482px'}}>
-                            <Box ref={div} width={'100%'} height={'100%'}>
+                            <Box ref={div} width={'100%'} height={'482px'}>
                                         {pages.left_content != "" ? 
                                             <motion.div
                                                 className="box"

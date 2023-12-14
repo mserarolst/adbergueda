@@ -72,7 +72,7 @@ export default function Posts({ posts, width, loading }) {
                                         backgroundImage: `url(`+post.image+`)`,
                                         backgroundSize: "cover",
                                         backgroundPosition: "center",
-                                        height: "100%",
+                                        height: "466px",
                                         backgroundColor: 'white',
                                         position: 'absolute',
                                         top: 0,

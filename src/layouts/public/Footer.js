@@ -37,7 +37,8 @@ const Footer = ({text_footer, subtext_footer, color, sponsors}) => {
 					bottom: 0,
 					left: 0,
 					width: '100%',
-					transition: '.2s'
+					transition: '.2s',
+					zIndex: 2
 				}}
 				onMouseEnter={onFooter}
 				onMouseLeave={outFooter}
