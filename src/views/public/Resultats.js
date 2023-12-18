@@ -77,7 +77,7 @@ function Resultats(props) {
                                         <Box>
                                             <Typography variant='h5' fontSize={'14px'} fontWeight={'800'} margin={'20px 0'}>{page.name}</Typography>
                                             <Typography variant='body1' fontSize={'12px'} fontWeight={'300'} >{page.description}</Typography>
-                                            <Link href={page.path} sx={{color: '#2F4796', cursor: 'pointer'}}  mx={2} margin={'12px 0'}><Typography color='#2F4796' variant='body1' fontSize={'16px'} fontWeight={'300'} >{page.path}</Typography></Link>
+                                            <Link href={'/'+page.path} sx={{color: '#2F4796', cursor: 'pointer'}}  mx={2} margin={'12px 0'}><Typography color='#2F4796' variant='body1' fontSize={'16px'} fontWeight={'300'} >{page.path}</Typography></Link>
 
                                         </Box>
                                     </Grid>
@@ -97,7 +97,7 @@ function Resultats(props) {
                                         <Box>
                                             <Typography variant='h5' fontSize={'14px'} fontWeight={'800'} margin={'20px 0'}>{page.name}</Typography>
                                             <Typography variant='body1' fontSize={'12px'} fontWeight={'300'} >{page.description}</Typography>
-                                            <Link href={page.path} sx={{color: '#2F4796', cursor: 'pointer'}}  mx={2} margin={'12px 0'}><Typography color='#2F4796' variant='body1' fontSize={'16px'} fontWeight={'300'} >{page.path}</Typography></Link>
+                                            <Link href={'/'+page.path} sx={{color: '#2F4796', cursor: 'pointer'}}  mx={2} margin={'12px 0'}><Typography color='#2F4796' variant='body1' fontSize={'16px'} fontWeight={'300'} >{page.path}</Typography></Link>
 
                                         </Box>
                                     </Grid>
