@@ -71,18 +71,23 @@ function Resultats(props) {
                                 padding: '0 0 0 40px'
                             }}
                         >
-                            {data?.pages?.map((page, index) => {
-                                return (
-                                    <Grid key={index} item md={12} xs={12}>
-                                        <Box>
-                                            <Typography variant='h5' fontSize={'14px'} fontWeight={'800'} margin={'20px 0'}>{page.name}</Typography>
-                                            <Typography variant='body1' fontSize={'12px'} fontWeight={'300'} >{page.description}</Typography>
-                                            <Link href={'/'+page.path} sx={{color: '#2F4796', cursor: 'pointer'}}  mx={2} margin={'12px 0'}><Typography color='#2F4796' variant='body1' fontSize={'16px'} fontWeight={'300'} >{page.path}</Typography></Link>
+                            {
+                                data?.pages?.length == 0 ?
+                                <Typography variant="body1">No s'han trobat pàgines amb aquest text</Typography>
+                                :
+                                data?.pages?.map((page, index) => {
+                                    return (
+                                        <Grid key={index} item md={12} xs={12}>
+                                            <Box>
+                                                <Typography variant='h5' fontSize={'14px'} fontWeight={'800'} margin={'20px 0'}>{page.name}</Typography>
+                                                <Typography variant='body1' fontSize={'12px'} fontWeight={'300'} >{page.description}</Typography>
+                                                <Link href={'/'+page.path} sx={{color: '#2F4796', cursor: 'pointer'}}  mx={2} margin={'12px 0'}><Typography color='#2F4796' variant='body1' fontSize={'16px'} fontWeight={'300'} >{page.path}</Typography></Link>
 
-                                        </Box>
-                                    </Grid>
-                                )
-                            })}
+                                            </Box>
+                                        </Grid>
+                                    )
+                                })
+                            }
                         </Box>
                         <Grid item md={12} xs={12}><Typography variant='h2' fontSize={'24px'} fontWeight={'800'} margin={'20px 0'}>{'Notícies'}</Typography></Grid>
                         <Box
@@ -91,18 +96,23 @@ function Resultats(props) {
                                 padding: '0 0 0 40px'
                             }}
                         >
-                            {data?.posts?.map((page, index) => {
-                                return (
-                                    <Grid key={index} item md={12} xs={12}>
-                                        <Box>
-                                            <Typography variant='h5' fontSize={'14px'} fontWeight={'800'} margin={'20px 0'}>{page.name}</Typography>
-                                            <Typography variant='body1' fontSize={'12px'} fontWeight={'300'} >{page.description}</Typography>
-                                            <Link href={'/'+page.path} sx={{color: '#2F4796', cursor: 'pointer'}}  mx={2} margin={'12px 0'}><Typography color='#2F4796' variant='body1' fontSize={'16px'} fontWeight={'300'} >{page.path}</Typography></Link>
+                            {
+                                data?.posts?.length == 0 ?
+                                <Typography variant="body1">No s'han trobat notícies amb aquest text</Typography>
+                                :
+                                data?.posts?.map((page, index) => {
+                                    return (
+                                        <Grid key={index} item md={12} xs={12}>
+                                            <Box>
+                                                <Typography variant='h5' fontSize={'14px'} fontWeight={'800'} margin={'20px 0'}>{page.name}</Typography>
+                                                <Typography variant='body1' fontSize={'12px'} fontWeight={'300'} >{page.description}</Typography>
+                                                <Link href={'/'+page.path} sx={{color: '#2F4796', cursor: 'pointer'}}  mx={2} margin={'12px 0'}><Typography color='#2F4796' variant='body1' fontSize={'16px'} fontWeight={'300'} >{page.path}</Typography></Link>
 
-                                        </Box>
-                                    </Grid>
-                                )
-                            })}
+                                            </Box>
+                                        </Grid>
+                                    )
+                                })
+                            }
                         </Box>
                     </Grid>
                 </Container>

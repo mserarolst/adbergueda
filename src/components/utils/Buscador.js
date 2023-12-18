@@ -23,7 +23,10 @@ const style = {
 
 export default function Buscador({open, setOpen}) {
   const handleOpen = () => setOpen(true);
-  const handleClose = () => setOpen(false);
+  const handleClose = () => {
+    setOpen(false)
+    setParaula('');
+};
 
   const [paraula, setParaula] = React.useState('');
   const navigate = useNavigate();
