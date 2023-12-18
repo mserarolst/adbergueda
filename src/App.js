@@ -7,6 +7,7 @@ import { Grow, IconButton } from "@mui/material";
 import { Close } from "@mui/icons-material";
 import Loading from "./components/layouts/Loading";
 import { get } from "./API/API";
+import Buscador from "./components/utils/Buscador";
 
 function App() {
 	const [loading, setLoading] = useState(false);
@@ -36,7 +37,6 @@ function App() {
 	return (
 		<ThemeProvider theme={theme}>
       {routing}
-			{/* <Loading loading={loading}>{routing}</Loading> */}
 		</ThemeProvider>
 	);
 }

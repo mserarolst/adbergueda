@@ -32,7 +32,7 @@ export default function CaixaHome({ data, pages }) {
             onMouseEnter={onCaixa}
             onMouseLeave={outCaixa}
         >
-            <Link href={data?.external_link == "" || data?.external_link == null ? '/'+data?.url : data.external_link} target={data?.external_link == null ? "_self" : "__blank"}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100%'}}>
+            <Link href={data?.external_link == "" || data?.external_link == null ? '/'+data?.url : data.external_link} target={"_self"}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100%'}}>
                 <img src={data?.icon} style={{width: '65px', height: '65px'}}/>
                 <Typography variant="body1" color={"#fff"} textAlign={'center'}>{data?.name}</Typography>
             </Link>

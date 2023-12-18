@@ -7,6 +7,7 @@ import Posts from "../../components/utils/Posts";
 import { motion, AnimatePresence } from "framer-motion";
 import Footer from "../../layouts/public/Footer";
 import CaixaHome from "../../components/utils/CaixaHome";
+import XXSS from "../../components/utils/XXSS";
 
 function Home(props) {
 
@@ -63,14 +64,14 @@ function Home(props) {
     }
     
     return (
-        <Page title="ADBerguedà" timeout={3000} padding={10} paddingTop={60}>
+        <Page title="ADBerguedà" timeout={3000} padding={10}>
             {/* <Box>
                 <img src={background?.background} style={{width: '100%', height: '100%', objectFit: 'cover'}}/>
             </Box> */}
             <Box 
                 display='flex' 
                 position={'relative'} 
-                height={'90vh'} 
+                height={'100vh'} 
                 width={'100%'} 
                 margin={'auto'} 
                 sx={{
@@ -81,14 +82,10 @@ function Home(props) {
                     overflowY: 'auto'
                 }}
             >
-                <Container sx={{maxWidth: '1200px'}}>
+                <Container sx={{maxWidth: '1200px', display: 'flex', alignItems: 'center'}}>
                     <Grid 
                         container 
-                        spacing={2} 
-                        sx={{
-                            
-                            padding: "100px 0"
-                        }}
+                        spacing={2}
                     >
                         <Grid item md={6} xs={12} sx={{height:'482px'}} order={{ xs: 2, sm: 1 }}>
                             <Box ref={div} width={'100%'} height={'100%'}>
@@ -118,6 +115,7 @@ function Home(props) {
                             </motion.div>
                         </Grid>
                     </Grid>
+                    <XXSS social={props.web?.social}/>
 			        <Footer text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
                 </Container>
             </Box>

@@ -44,7 +44,7 @@ const useStyles = makeStyles((theme) => ({
 	},
 }));
 
-const TopBarPublic = ({ toggleDrawer, setHideMenu, isMobile, className, menu, ...rest }) => {
+const TopBarPublic = ({ toggleDrawer, setHideMenu, isMobile, className, menu, setOpen, open, ...rest }) => {
 	const classes = useStyles();
 	const navigate = useNavigate();
 
@@ -55,14 +55,12 @@ const TopBarPublic = ({ toggleDrawer, setHideMenu, isMobile, className, menu, ..
 		{title: 'Reglament', link: 'reglament'}
 	]
 
-	const [open, setOpen] = useState(false);
-
 	
 
 
 	return (
 		<Box className={classes.main}>
-			<Menu items={items} open={open} f_setOpen={setOpen} toggleDrawer={toggleDrawer} menu={menu} isMobile={isMobile}/>
+			<Menu items={items} toggleDrawer={toggleDrawer} menu={menu} isMobile={isMobile} setOpen={setOpen} open={open}/>
 		</Box>
 	);
 };

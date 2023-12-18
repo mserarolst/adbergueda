@@ -7,6 +7,7 @@ import Caixa from "../../components/utils/Caixa";
 import { motion, AnimatePresence } from "framer-motion";
 import Posts from "../../components/utils/Posts";
 import Footer from "../../layouts/public/Footer";
+import XXSS from "../../components/utils/XXSS";
 
 function TerceraPagina(props) {
 
@@ -165,6 +166,7 @@ function TerceraPagina(props) {
                         }
                     </Grid>
                 </Container>
+                <XXSS social={props.web?.social}/>
 			    <Footer text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
             </Box>
 		</Page>

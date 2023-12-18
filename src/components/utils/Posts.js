@@ -81,7 +81,8 @@ export default function Posts({ posts, width, loading }) {
                                         opacity: (selected == index ? 1 : 0),
                                         zIndex: (selected == index ? 1 : 0),
                                         transition: ".2s",
-                                        cursor: 'pointer'
+                                        cursor: 'pointer',
+                                        transition: '.5s'
                                     }}
                                     key={index}
                                     onClick={() => { navigate('/noticia/' + post?.slug) }}

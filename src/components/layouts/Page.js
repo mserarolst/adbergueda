@@ -27,7 +27,6 @@ const Page = forwardRef(({ children, title = "", timeout=10, paddingTop=104, ...
 			{...rest}
 			style={{
 				backgroundColor: 'white',
-				paddingTop: 70,
 				position: 'relative'
 			}}
 		>

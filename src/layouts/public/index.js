@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import { Drawer } from "@mui/material";
 
 import { motion, AnimatePresence } from "framer-motion";
+import Buscador from "../../components/utils/Buscador";
 
 const useStyles = makeStyles((theme) => ({
 	root: {
@@ -33,6 +34,7 @@ const useStyles = makeStyles((theme) => ({
 
 const DashboardLayout = (props) => {
     const [sidebar, setSidebar] = useState(false);
+	const [open, setOpen] = useState(false);
 	const classes = useStyles();
 
 	const toggleDrawer = (open) => (event) => {
@@ -50,7 +52,7 @@ const DashboardLayout = (props) => {
 	return (
 		<div className={classes.root}>
 
-			<TopBarPublic isMobile={props.isMobile} toggleDrawer={toggleDrawer} menu={props.web?.menu}/>
+			<TopBarPublic isMobile={props.isMobile} toggleDrawer={toggleDrawer} menu={props.web?.menu} setOpen={setOpen} open={open}/>
 			<motion.div
                 variants={variants} // Pass the variant object into Framer Motion
                 initial="hidden" // Set the initial state to variants.hidden
@@ -63,6 +65,7 @@ const DashboardLayout = (props) => {
 						<div className={classes.contentContainer}>
 							<div className={classes.content}>
 								<Outlet/>
+								<Buscador open={open} setOpen={setOpen}/>
 							</div>
 						</div>
 					</div>

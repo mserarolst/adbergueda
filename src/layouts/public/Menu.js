@@ -35,23 +35,23 @@ const Menu = (props) => {
 									initial={{ width: 0 }}
 									animate={{ width: 50, backgroundColor: item.color, height: 2, display: 'flex', justifyContent: 'center', position: 'absolute', bottom: -3 }}
 								>
-									{/* <Box 
-										sx={{
-											position: 'absolute',
-											right: 0,
-											left: 0,
-											bottom: "-1px",
-											width: '100%',
-											height: '1px',
-											backgroundColor: item.color
-										}}
-									></Box> */}
 								</motion.div>
 							) : null}
 						</Link>
 					)
 				})}
-				<Box mx={2} display={'flex'} sx={{cursor: 'pointer'}}> 
+				<Link href={'/noticies'}  mx={2} display={'flex'} sx={{textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center'}}> 
+					<Typography variant="menu">{'notícies'}</Typography>
+					{('/noticies') === window.location.pathname ? (
+						<motion.div
+							className="box"
+							initial={{ width: 0 }}
+							animate={{ width: 50, backgroundColor: '#cccccc', height: 2, display: 'flex', justifyContent: 'center', position: 'absolute', bottom: -3 }}
+						>
+						</motion.div>
+					) : null}
+				</Link>
+				<Box mx={2} display={'flex'} sx={{cursor: 'pointer'}} onClick={() => {props.setOpen(!props.open)}}> 
 					<SearchIcon htmlColor="#575756"/>
 				</Box>
 			</Box>
