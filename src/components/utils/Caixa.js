@@ -2,7 +2,7 @@ import { Box, Link, Typography } from "@mui/material";
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-export default function Caixa({ data, pages }) {
+export default function Caixa({ data, pages, isMobile }) {
     const [scale, setScale] = useState(1);
 
     function onCaixa() {
@@ -23,7 +23,7 @@ export default function Caixa({ data, pages }) {
                 alignItems: 'center',
                 flexDirection: 'column',
                 height: '150px',
-                borderRadius: '10px',
+                borderRadius: isMobile ? 0 : '10px',
                 cursor: 'pointer',
                 transform: 'scale('+scale+')',
                 transition: '.2s'

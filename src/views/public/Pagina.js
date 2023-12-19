@@ -69,9 +69,9 @@ function Pagina(props) {
 	return (
 		<Page title="ADBerguedà" timeout={3000} padding={10}>
 			<Box 
-                display='flex' 
+                display={props.isMobile ? 'block' : 'flex'}
                 position={'relative'} 
-                height={'100vh'} 
+                height={props.isMobile ? '100%' : '100vh'} 
                 width={'100%'} 
                 margin={'auto'} 
                 sx={{
@@ -82,10 +82,11 @@ function Pagina(props) {
                     overflowY: 'auto'
                 }}
             >
-                <Container sx={{maxWidth: '1200px', display: 'flex', alignItems: 'center'}}>
+                <Container sx={{maxWidth: '1200px', display:props.isMobile ? 'block' : 'flex', alignItems: 'center'}}>
                     <Grid 
                         container 
                         spacing={2}
+                        paddingTop={props.isMobile ? '90px' : 0}
                     >
                         <Grid item md={6} xs={12} sx={{height:'482px'}} order={{ xs: 2, sm: 1 }}>
                             <Box ref={div} width={'100%'} height={'482px'}>
@@ -124,11 +125,11 @@ function Pagina(props) {
                                     ease: [0, 0.71, 0.2, 1.01]
                                 }}
                             >
-                                <Grid container spacing={1}>
+                                <Grid container spacing={props.isMobile ? 0.1 : 1}>
                                     {pagines?.map((pagina, index) => {
                                         return (
                                             <Grid key={index} item md={getGridSize(pagina?.size)} xs={getGridSize(pagina?.size)}>
-                                                <Caixa data={pagina} pages={pages}/>
+                                                <Caixa data={pagina} pages={pages} isMobile={props.isMobile}/>
                                             </Grid>
                                         )
                                     })}
@@ -136,9 +137,9 @@ function Pagina(props) {
                             </motion.div>
                         </Grid>
                     </Grid>
+                    <XXSS isMobile={props.isMobile} social={props.web?.social}/>
                 </Container>
-                <XXSS social={props.web?.social}/>
-			    <Footer text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
+			    <Footer isMobile={props.isMobile} text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
             </Box>
 		</Page>
 	);

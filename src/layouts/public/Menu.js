@@ -1,4 +1,4 @@
-import { Link, SvgIcon, Typography } from "@mui/material";
+import { Drawer, Hidden, IconButton, Link, SvgIcon, Toolbar, Typography } from "@mui/material";
 import { Box, color } from "@mui/system";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from 'react-router';
@@ -7,55 +7,136 @@ import { useNavigate } from 'react-router';
 import SearchIcon from '@mui/icons-material/Search';
 import { motion, AnimatePresence } from "framer-motion";
 import '../../App.css';
+import Close from "@mui/icons-material/Close";
+import IconMenu from "@mui/icons-material/Menu";
 const Menu = (props) => {
 
 	const navigate = useNavigate();
 	const [selectedTab, setSelectedTab] = useState(null);
+	const [menu, setMenu] = useState(false);	
+	
+	const openMenu = (event) => {
+		setMenu((prev) => !prev);
+	};
+
+	const closeMenu = () => {
+		setMenu(null);
+	};
 
 	return (
-		<header 
-			style={{
-				backgroundColor: 'white', 
-				height: 60,
-				display: 'flex',
-				justifyContent: 'space-between',
-				paddingTop: 10
-			}}>
+			<Toolbar
+				style={{
+					backgroundColor: 'white', 
+					height: 60,
+					display: 'flex',
+					justifyContent: 'space-between',
+					paddingTop: 10
+				}}
+			>
 				<Link href={'/'}>
 					<img src="https://adbergueda-web.s3.amazonaws.com/uploads/web/logo/1/ADB___BTF.png" style={{width: 300, height: 32.85, objectFit: 'contain', margin: '10px 0 0 10px', marginLeft: '10px'}}/>
 				</Link>
-			<Box sx={{display: "flex",  alignItems: 'center'}}>
-				{props.menu?.map((item, index) => {
-					return (
-						<Link key={index} href={'/'+item.slug}  mx={2} display={'flex'} sx={{textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center'}}> 
-							<Typography variant="menu">{item.name}</Typography>
-							{('/'+item.slug) === window.location.pathname ? (
-								<motion.div
-									className="box"
-									initial={{ width: 0 }}
-									animate={{ width: 50, backgroundColor: item.color, height: 2, display: 'flex', justifyContent: 'center', position: 'absolute', bottom: -3 }}
-								>
-								</motion.div>
-							) : null}
-						</Link>
-					)
-				})}
-				<Link href={'/noticies'}  mx={2} display={'flex'} sx={{textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center'}}> 
-					<Typography variant="menu">{'notícies'}</Typography>
-					{('/noticies') === window.location.pathname ? (
-						<motion.div
-							className="box"
-							initial={{ width: 0 }}
-							animate={{ width: 50, backgroundColor: '#cccccc', height: 2, display: 'flex', justifyContent: 'center', position: 'absolute', bottom: -3 }}
-						>
-						</motion.div>
-					) : null}
-				</Link>
-				<Box mx={2} display={'flex'} sx={{cursor: 'pointer'}} onClick={() => {props.setOpen(!props.open)}}> 
-					<SearchIcon htmlColor="#575756"/>
-				</Box>
-			</Box>
-		</header>
+				<Hidden mdDown>
+					<Box
+						style={{
+							flex: 3,
+							display: "flex",
+							justifyContent: "center",
+						}}
+					>
+						<Box sx={{display: "flex",  alignItems: 'center'}}>
+							{props.menu?.map((item, index) => {
+								return (
+									<Link key={index} href={'/'+item.slug}  mx={2} display={'flex'} sx={{textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center'}}> 
+										<Typography variant="menu">{item.name}</Typography>
+										{('/'+item.slug) === window.location.pathname ? (
+											<motion.div
+												className="box"
+												initial={{ width: 0 }}
+												animate={{ width: 50, backgroundColor: item.color, height: 2, display: 'flex', justifyContent: 'center', position: 'absolute', bottom: -3 }}
+											>
+											</motion.div>
+										) : null}
+									</Link>
+								)
+							})}
+							<Link href={'/noticies'}  mx={2} display={'flex'} sx={{textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center'}}> 
+								<Typography variant="menu">{'notícies'}</Typography>
+								{('/noticies') === window.location.pathname ? (
+									<motion.div
+										className="box"
+										initial={{ width: 0 }}
+										animate={{ width: 50, backgroundColor: '#cccccc', height: 2, display: 'flex', justifyContent: 'center', position: 'absolute', bottom: -3 }}
+									>
+									</motion.div>
+								) : null}
+							</Link>
+							<Box mx={2} display={'flex'} sx={{cursor: 'pointer'}} onClick={() => {props.setOpen(!props.open)}}> 
+								<SearchIcon htmlColor="#575756"/>
+							</Box>
+						</Box>
+					</Box>
+				</Hidden>
+				<Hidden mdUp>
+					<IconButton style={{ zIndex: 10 }} color="primary" aria-controls="simple-menu" aria-haspopup="true" onClick={openMenu}>
+						<IconMenu style={{ color: "black" }} />
+					</IconButton>
+					<Drawer style={{ zIndex: 10000 }} open={menu} onClose={closeMenu} anchor={"right"}>
+						<Box justifyContent={"center"} display={"flex"} flexDirection={"column"} pb={2}>
+							<Box textAlign={"right"} m={2}>
+								<IconButton onClick={closeMenu}>
+									<Close />
+								</IconButton>
+							</Box>
+							<Box
+								style={{
+									flex: 3,
+									display: "flex",
+									justifyContent: "center",
+									flexDirection: "column"
+								}}
+							>
+								<Box sx={{display: "flex",  alignItems: 'flex-start', flexDirection: 'column'}}>
+									{props.menu?.map((item, index) => {
+										return (
+											<Link key={index} href={'/'+item.slug}  p={2} width={300} display={'flex'} sx={{borderTop: '2px solid', textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}> 
+												<Typography variant="menu">{item.name}</Typography>
+												{('/'+item.slug) === window.location.pathname ? (
+													<motion.div
+														className="box"
+														initial={{ width: 0 }}
+														animate={{ width: 50, backgroundColor: item.color, height: 2, display: 'flex', justifyContent: 'center', position: 'absolute', bottom: -3 }}
+													>
+													</motion.div>
+												) : null}
+											</Link>
+										)
+									})}
+									<Link href={'/noticies'}  p={2} width={300} display={'flex'} sx={{borderTop: '2px solid', textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
+										<Typography variant="menu">{'notícies'}</Typography>
+										{('/noticies') === window.location.pathname ? (
+											<motion.div
+												className="box"
+												initial={{ width: 0 }}
+												animate={{ width: 50, backgroundColor: '#cccccc', height: 2, display: 'flex', justifyContent: 'center', position: 'absolute', bottom: -3 }}
+											>
+											</motion.div>
+										) : null}
+									</Link>
+									<Box p={2} width={300} display={'flex'} sx={{borderTop: '2px solid', borderBottom: '2px solid', textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}} 
+										onClick={() => {
+											props.setOpen(!props.open)
+											setMenu(false)
+										}}
+									> 
+										<SearchIcon htmlColor="#575756"/>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+					</Drawer>
+				</Hidden>
+			</Toolbar>
 	);
 }
 

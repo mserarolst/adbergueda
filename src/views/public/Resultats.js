@@ -38,9 +38,9 @@ function Resultats(props) {
 		<Page title="ADBerguedà" timeout={3000} padding={10}>
 			<Box 
                 id="container"
-                display='flex' 
+                display={props.isMobile ? 'block' : 'flex'}
                 position={'relative'} 
-                height={'100vh'} 
+                height={props.isMobile ? '100%' : '100vh'} 
                 width={'100%'} 
                 margin={'auto'} 
                 sx={{
@@ -106,7 +106,7 @@ function Resultats(props) {
                                             <Box>
                                                 <Typography variant='h5' fontSize={'14px'} fontWeight={'800'} margin={'20px 0'}>{page.name}</Typography>
                                                 <Typography variant='body1' fontSize={'12px'} fontWeight={'300'} >{page.description}</Typography>
-                                                <Link href={'/'+page.path} sx={{color: '#2F4796', cursor: 'pointer'}}  mx={2} margin={'12px 0'}><Typography color='#2F4796' variant='body1' fontSize={'16px'} fontWeight={'300'} >{page.path}</Typography></Link>
+                                                <Link href={'/noticia/'+page.path} sx={{color: '#2F4796', cursor: 'pointer'}}  mx={2} margin={'12px 0'}><Typography color='#2F4796' variant='body1' fontSize={'16px'} fontWeight={'300'} >{page.path}</Typography></Link>
 
                                             </Box>
                                         </Grid>
@@ -115,9 +115,9 @@ function Resultats(props) {
                             }
                         </Box>
                     </Grid>
+                    <XXSS isMobile={props.isMobile} social={props.web?.social}/>
                 </Container>
-                <XXSS social={props.web?.social}/>
-			    <Footer text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
+			    <Footer isMobile={props.isMobile} text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
             </Box>
 		</Page>
 	);

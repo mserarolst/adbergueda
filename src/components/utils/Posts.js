@@ -13,7 +13,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 
-export default function Posts({ posts, width, loading }) {
+export default function Posts({ posts, width, loading, isMobile }) {
     
     const [selected, setSelected] = useState(0);
     const delay = 6000;
@@ -77,7 +77,7 @@ export default function Posts({ posts, width, loading }) {
                                         position: 'absolute',
                                         top: 0,
                                         left: 0,
-                                        width: width,
+                                        width: '100%',
                                         opacity: (selected == index ? 1 : 0),
                                         zIndex: (selected == index ? 1 : 0),
                                         transition: ".2s",

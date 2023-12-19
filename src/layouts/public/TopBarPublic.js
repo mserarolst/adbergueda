@@ -17,8 +17,7 @@ const useStyles = makeStyles((theme) => ({
 	main: {
 		width: "100%",
 		zIndex: 100,
-		paddingBottom: 20,
-		position: "fixed",
+		top: 0
 	},
 	nav: {
 		transition: "0.2s",
@@ -48,19 +47,12 @@ const TopBarPublic = ({ toggleDrawer, setHideMenu, isMobile, className, menu, se
 	const classes = useStyles();
 	const navigate = useNavigate();
 
-	const items = [
-		{title: 'La Casserrenca 2023', link: ''},
-		{title: 'Edicions anteriors', link: 'anteriors'},
-		{title: 'Botiga', link: 'botiga'},
-		{title: 'Reglament', link: 'reglament'}
-	]
-
 	
 
 
 	return (
-		<Box className={classes.main}>
-			<Menu items={items} toggleDrawer={toggleDrawer} menu={menu} isMobile={isMobile} setOpen={setOpen} open={open}/>
+		<Box className={classes.main} sx={{position: isMobile ? 'absolute' : 'fixed'}}>
+			<Menu toggleDrawer={toggleDrawer} menu={menu} isMobile={isMobile} setOpen={setOpen} open={open}/>
 		</Box>
 	);
 };

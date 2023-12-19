@@ -7,6 +7,7 @@ import TerceraPagina from "./views/public/TerceraPagina";
 import Noticia from "./views/public/Noticia";
 import Noticies from "./views/public/Noticies";
 import Resultats from "./views/public/Resultats";
+import QuartaPagina from "./views/public/QuartaPagina";
 
 const routes = (isMobile, web) => [
 	{
@@ -17,6 +18,7 @@ const routes = (isMobile, web) => [
 			{ path: "/:name", element: <Pagina isMobile={isMobile} web={web}/> },
 			{ path: "/:name/:id", element: <SegonaPagina isMobile={isMobile} web={web}/> },
 			{ path: "/:name/:id/:desc", element: <TerceraPagina isMobile={isMobile} web={web}/> },
+			{ path: "/:name/:id/:desc/:quart", element: <QuartaPagina isMobile={isMobile} web={web}/> },
 			{ path: "/noticia/:noticia", element: <Noticia isMobile={isMobile} web={web}/> },
 			{ path: "/noticies", element: <Noticies isMobile={isMobile} web={web}/> },
 			{ path: "/cerca/:paraula", element: <Resultats isMobile={isMobile} web={web}/> },

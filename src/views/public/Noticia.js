@@ -57,9 +57,9 @@ function Noticia(props) {
 	return (
 		<Page title="ADBerguedà" timeout={3000} padding={10} paddingTop={60}>
 			<Box 
-                display='flex' 
+                display={props.isMobile ? 'block' : 'flex'}
                 position={'relative'} 
-                height={'90vh'} 
+                height={props.isMobile ? '100%' : '100vh'} 
                 width={'100%'} 
                 margin={'auto'} 
                 sx={{
@@ -133,7 +133,7 @@ function Noticia(props) {
                                         </Grid>
                                         {pages?.image_right != null ? 
                                             <Grid item md={4} xs={12}>
-                                                <img 
+                                                {props.isMobile ? <></> : <img 
                                                     src={pages?.image_right.url} 
                                                     alt="image_header" 
                                                     style={{
@@ -144,7 +144,7 @@ function Noticia(props) {
                                                         height: '200px',
                                                         borderRadius: '50%'
                                                     }}
-                                                />
+                                                />}
                                             </Grid> :
                                             <></>
                                         }
@@ -153,9 +153,9 @@ function Noticia(props) {
                             </>
                         }
                     </Grid>
+                    <XXSS isMobile={props.isMobile} social={props.web?.social}/>
                 </Container>
-                <XXSS social={props.web?.social}/>
-			    <Footer text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
+			    <Footer isMobile={props.isMobile} text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
             </Box>
 		</Page>
 	);

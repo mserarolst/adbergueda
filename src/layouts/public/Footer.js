@@ -9,7 +9,7 @@ import GoogleIcon from '@mui/icons-material/Google';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import { useNavigate } from 'react-router';
 
-const Footer = ({text_footer, subtext_footer, color, sponsors}) => {
+const Footer = ({isMobile, text_footer, subtext_footer, color, sponsors}) => {
 
     let navigate = useNavigate();
 	const [height, setHeight] = useState(60);
@@ -22,8 +22,8 @@ const Footer = ({text_footer, subtext_footer, color, sponsors}) => {
 		setHeight(60);
 	}
 
-	return (
-		
+	if (!isMobile) {
+		return (	
 			<Box 
 				sx={{
 					backgroundColor: 'white',
@@ -70,7 +70,53 @@ const Footer = ({text_footer, subtext_footer, color, sponsors}) => {
 					<Typography variant="footer" mt={'16px'} textAlign={'center'}>{subtext_footer}</Typography>
 				</Container>
 			</Box>
-	);
+		);
+	} else {
+		return (	
+			<Box 
+				sx={{
+					backgroundColor: 'white',
+					display: 'flex',
+					flexDirection: 'column',
+					alignItems: 'center',
+					justifyContent: 'center',
+					borderTop: '4px solid ' + color,
+					bottom: 0,
+					left: 0,
+					width: '100%',
+					transition: '.2s',
+					zIndex: 2,
+					overflow: 'hidden',
+				}}
+			>
+				<Box
+					width='90%'
+					sx={{
+						display: 'flex',
+						flexDirection: 'column',
+						justifyContent: 'center',
+						alignItems: 'center',
+						top: '10px',
+						paddingTop: '10px'
+					}}
+				>
+					<Typography variant="footer" mb={'16px'} textAlign={'center'}>{text_footer}</Typography>
+					<Grid container spacing={2} sx={{display: 'flex', justifyContent: 'center'}}>
+						{sponsors?.map((sponsor, index) => {
+							return (
+								<Grid item md={3} key={index} display={'flex'} justifyContent={'center'}>
+									<img src={sponsor.logo.url} alt={sponsor.name} style={{objectFit: 'contain', width: '100px', height: '50px'}}/>
+								</Grid>
+							)
+						})}
+					</Grid>
+					<Typography variant="footer" mt={'16px'} textAlign={'center'}>{subtext_footer}</Typography>
+				</Box>
+			</Box>
+		);
+	}
+
+
 };
 
 export default Footer;
