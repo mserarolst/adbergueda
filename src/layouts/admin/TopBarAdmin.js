@@ -73,7 +73,7 @@ const TopBarAdmin = ({ className, onMobileNavOpen, ...rest }) => {
 						width={80}
 					/> */}
 
-					<img src={'logo'} style={{paddingTop: '10px', paddingBottom:'10px', height: 100}} className='Menu-logo'/>
+					<img src={'logo'} style={{paddingTop: '10px', paddingBottom:'10px', height: 100, margin: 0}} className='Menu-logo'/>
 				</RouterLink>
 				<Box flexGrow={1} />
 

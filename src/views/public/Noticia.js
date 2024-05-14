@@ -3,11 +3,9 @@ import Page from "../../components/layouts/Page";
 import { useParams } from "react-router-dom";
 import { get } from "../../API/API";
 import { Box, Card, CardContent, Container, Grid, Link, Typography } from "@mui/material";
-import Caixa from "../../components/utils/Caixa";
-import { motion, AnimatePresence } from "framer-motion";
-import Posts from "../../components/utils/Posts";
 import Footer from "../../layouts/public/Footer";
 import XXSS from "../../components/utils/XXSS";
+import background from "../../images/posts-background.jpg";
 
 function Noticia(props) {
 
@@ -64,7 +62,7 @@ function Noticia(props) {
                 margin={'auto'} 
                 sx={{
                     backgroundColor: "#eaeaea",
-                    backgroundImage: `url(`+pages?.image_header?.url+`)`,
+                    backgroundImage: `url(`+background+`)`,
                     backgroundSize: "cover",
                     backgroundPosition: "center",
                     overflowY: 'auto'
@@ -75,7 +73,7 @@ function Noticia(props) {
                         container 
                         spacing={2} 
                         sx={{
-                            maxWidth: (pages?.content == "" ? '800px' : "100%"),
+                            maxWidth: (pages?.content == "" ? '830px' : "100%"),
                             margin: 'auto',
                             padding: "100px 0"
                         }}
@@ -100,7 +98,7 @@ function Noticia(props) {
                                                 }}
                                             >
                                                 <Link href={(pagina?.external_link == "" ? pages?.slug+'/'+pagina?.url : pagina.external_link)}  mx={2} display={'flex'} padding={'10px'} sx={{textDecoration: 'none', margin: '0 !important', width: '100%'}}>
-                                                    <img src={pagina.image} alt="image" style={{width: '130px', height: '130px'}}/>
+                                                    <img src={pagina.image} alt="image" style={{width: '130px', height: '130px', margin: 0}}/>
                                                     <Box
                                                         sx={{
                                                             marginLeft: '10px'
@@ -142,7 +140,8 @@ function Noticia(props) {
                                                         right: '50px',
                                                         width: '200px',
                                                         height: '200px',
-                                                        borderRadius: '50%'
+                                                        borderRadius: '50%', 
+                                                        margin: 0
                                                     }}
                                                 />}
                                             </Grid> :

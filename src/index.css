@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css?family=Montserrat');
+@import url('https://fonts.googleapis.com/css?family=Montserrat:100,200,300,400,500,600,700,800');
 body {
   margin: 0;
   font-family: 'Montserrat';
@@ -12,6 +12,3 @@ code {
     monospace;
 }
 
-p {
-  margin: 0 !important;
-}

@@ -31,8 +31,8 @@ export default function Caixa({ data, pages, isMobile }) {
             onMouseEnter={onCaixa}
             onMouseLeave={outCaixa}
         >
-            <Link href={data?.external_link == "" || data?.external_link == null ? '/'+pages?.slug+'/'+data?.url : data.external_link} target={data?.external_link == null ? "_self" : "__blank"}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
-                <img src={data?.icon} style={{width: '65px', height: '65px'}}/>
+            <Link href={data?.external_link == "" || data?.external_link == null ? '/'+pages?.slug+'/'+data?.url : data.external_link} target={data?.external_link === null || data?.internal_link === false ? "_self" : "_blank"}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
+                <img src={data?.icon} style={{width: '65px', height: '65px', margin: 0}}/>
                 <Typography variant="body1" color={"#fff"} textAlign={'center'}>{data?.name}</Typography>
             </Link>
         </Box>

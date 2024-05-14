@@ -22,6 +22,12 @@ const Footer = ({isMobile, text_footer, subtext_footer, color, sponsors}) => {
 		setHeight(60);
 	}
 
+	function onClickSponsor(sponsor) {
+		if (sponsor.link !== "") {
+			window.location.href = sponsor.link
+		}
+	}
+
 	if (!isMobile) {
 		return (	
 			<Box 
@@ -62,7 +68,7 @@ const Footer = ({isMobile, text_footer, subtext_footer, color, sponsors}) => {
 						{sponsors?.map((sponsor, index) => {
 							return (
 								<Grid item md={3} key={index} display={'flex'} justifyContent={'center'}>
-									<img src={sponsor.logo.url} alt={sponsor.name} style={{objectFit: 'contain', width: '100px', height: '50px'}}/>
+									<img onClick={() => {onClickSponsor(sponsor)}} src={sponsor.logo.url} alt={sponsor.name} style={{objectFit: 'contain', width: '100px', height: '50px', margin: 0}}/>
 								</Grid>
 							)
 						})}
@@ -105,7 +111,7 @@ const Footer = ({isMobile, text_footer, subtext_footer, color, sponsors}) => {
 						{sponsors?.map((sponsor, index) => {
 							return (
 								<Grid item md={3} key={index} display={'flex'} justifyContent={'center'}>
-									<img src={sponsor.logo.url} alt={sponsor.name} style={{objectFit: 'contain', width: '100px', height: '50px'}}/>
+									<img onClick={() => {onClickSponsor(sponsor)}} src={sponsor.logo.url} alt={sponsor.name} style={{objectFit: 'contain', width: '100px', height: '50px', margin: 0}}/>
 								</Grid>
 							)
 						})}

@@ -69,7 +69,7 @@ export default function Buscador({open, setOpen}) {
                 }}
             />
             <Box sx={{padding: '12px 0'}}>
-                <Button>Cancel·la</Button>
+                <Button onClick={() => {setOpen(false)}}>Cancel·la</Button>
                 <Button 
                     variant='outlined' 
                     disabled={paraula.length >= 3 ? false : true} 

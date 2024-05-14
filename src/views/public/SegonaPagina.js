@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Page from "../../components/layouts/Page";
-import { useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { get } from "../../API/API";
-import { Box, Card, CardContent, Container, Grid, Link, Typography } from "@mui/material";
+import { Box, Card, CardContent, Container, Grid, Button, Typography } from "@mui/material";
 import Caixa from "../../components/utils/Caixa";
 import { motion, AnimatePresence } from "framer-motion";
 import Posts from "../../components/utils/Posts";
@@ -16,6 +16,8 @@ function SegonaPagina(props) {
     const [posts, setPosts] = useState([]);
     const [pages, setPages] = useState([]);
     const { name, id } = useParams();
+
+    const navigate = useNavigate();
 
     const [width, setWidth] = useState(100);
 	const div = useCallback((node) => {
@@ -82,19 +84,19 @@ function SegonaPagina(props) {
                     overflowY: 'auto'
                 }}
             >
-                <Container sx={{maxWidth: '1200px'}}>
+                <Container maxWidth='xl' sx={{maxWidth: '1200px'}}>
                     <Grid 
                         container 
                         spacing={2} 
                         paddingTop={props.isMobile ? '90px' : 0}
                         sx={{
                             padding: "100px 0",
-                            maxWidth: (pages?.content == "" ? '800px' : "100%"),
+                            maxWidth: (pages?.childs?.length > 0 ? '830px' : "1200px"),
                             margin: 'auto',
                             width: '100%'
                         }}
                     >
-                        {pages?.content == "" ? 
+                        {pages?.childs?.length > 0 ? 
                             <>
                                 <Grid item md={12} xs={12}>
                                     <Box sx={{background: 'white', height: '50px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
@@ -110,11 +112,26 @@ function SegonaPagina(props) {
                                                     background: 'white',
                                                     cursor: 'pointer',
                                                     background: 'white',
-                                                    height: '150px'
+                                                    height: '150px',
+                                                    overflow: 'hidden'
                                                 }}
                                             >
-                                                <Link href={(pagina?.external_link == "" ? pages?.slug+'/'+pagina?.url : pagina.external_link)}  mx={2} display={'flex'} padding={'10px'} sx={{textDecoration: 'none', margin: '0 !important', width: '100%'}}>
-                                                    <img src={pagina.image} alt="image" style={{width: '130px', height: '130px'}}/>
+                                                <a 
+                                                    href={(pagina?.no_link ? null : (pagina?.external_link == "" || pagina?.external_link == null ? pages?.slug+'/'+pagina?.url : pagina.external_link))}
+                                                    mx={2} 
+                                                    display={'flex'} 
+                                                    padding={'10px'}
+                                                    target={pagina?.external_link == "" || pagina?.external_link == null ? "" : "_blank"}
+                                                    style={{
+                                                        textDecoration: 'none',
+                                                        margin: '0 !important', 
+                                                        width: '100%',
+                                                        display: 'flex',
+                                                        margin: '10px',
+                                                        overflow: 'hidden'
+                                                    }}
+                                                >
+                                                    <img src={pagina.image} alt="image" style={{width: '130px', height: '130px', margin: 0}}/>
                                                     <Box
                                                         sx={{
                                                             marginLeft: '10px'
@@ -122,20 +139,21 @@ function SegonaPagina(props) {
                                                     >
                                                         <Typography variant="h3" height={'40px'} fontSize={'14px'} color={'#575757'} fontWeight={800}>{pagina.name}</Typography>
                                                         <Typography
+                                                            className="segona-pagina"
                                                             fontSize={'12px'}
                                                             width={'100%'}
                                                             dangerouslySetInnerHTML={{ __html: pagina.description }}
                                                         ></Typography>
                                                     </Box>
-                                                </Link>
+                                                </a>
                                             </Box>
                                         </Grid>
                                     )
                                 })}
                             </> : 
                             <>
-                                <Box sx={{background: 'white'}}>
-                                    {pages?.image_header != null ? <img src={pages.image_header} alt="image_header" style={{width: '100%', objectFit: 'cover', height: '200px'}}/> : <></>}
+                                <Box sx={{marginTop: "90px", background: 'white'}}>
+                                    {pages?.image_header != null ? <Box sx={{width: '100%', height: 200, overflow: 'hidden'}}><img src={pages?.image_header} alt="image_header" style={{width: '100%', objectFit: 'cover', margin: 0}}/></Box> : <></>}
                                     {pages?.name != "" ? <Typography variant="h3" fontSize={'24px'} margin={'20px 0px'} padding={'40px 20px 0'} color={'#575757'} fontWeight={800}>{pages.name}</Typography> : <></>}
                                     <Grid container sx={{position: 'relative'}}>
                                         <Grid item md={8} xs={12}>
@@ -153,9 +171,11 @@ function SegonaPagina(props) {
                                                         display: 'block', 
                                                         position: 'absolute',
                                                         right: '50px',
+                                                        top: '200px',
                                                         width: '200px',
                                                         height: '200px',
-                                                        borderRadius: '50%'
+                                                        borderRadius: '50%',
+                                                        margin: 0
                                                     }}
                                                 />}
                                             </Grid> :
@@ -166,6 +186,37 @@ function SegonaPagina(props) {
                             </>
                         }
                     </Grid>
+                <Box 
+                    style={{ 
+                        zIndex: 3,
+                        position: "fixed",
+                        left: -40,
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        transition: '.2s',
+                        width: 300,
+                        display: 'flex',
+                        flexDirection: 'column'
+                    }}
+                >
+                    {pages?.filters?.map((filter) => {
+                        return (
+                                <Button 
+                                    key={filter.id}
+                                    target={filter.external_link == "" ? '_self' : '_blank'}
+                                    variant="contained" 
+                                    color="info" 
+                                    sx={{
+                                        background: ('white'),
+                                        marginTop: '10px'
+                                    }}
+                                    onClick={() => {
+                                        navigate('/'+filter.link)
+                                    }}
+                                >{filter.name}</Button>
+                        )
+                    })}
+                </Box>
                 <XXSS isMobile={props.isMobile} social={props.web?.social}/>
                 </Container>
 			    <Footer isMobile={props.isMobile} text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>

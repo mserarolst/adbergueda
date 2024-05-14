@@ -85,7 +85,7 @@ const theme = createTheme({
 		h1: {
 			fontSize: "4rem",
 			fontFamily: "Montserrat",
-			color: "#000",
+			color: "#575756",
 			lineHeight: 0.9,
 			[breakpoints.down("sm")]: {
 				fontSize: "3.7rem",
@@ -95,7 +95,7 @@ const theme = createTheme({
 		h2: {
 			fontSize: "3rem",
 			fontFamily: "Montserrat",
-			color: "#000",
+			color: "#575756",
 			lineHeight: 0.9,
 			[breakpoints.down("sm")]: {
 				fontSize: "7vw",
@@ -107,7 +107,7 @@ const theme = createTheme({
 			fontSize: "20px",
 			fontFamily: "Montserrat",
 			textTransform: "unset",
-			color: "#000",
+			color: "#575756",
 			[breakpoints.down("sm")]: {
 				fontSize: "1rem",
 			},
@@ -116,7 +116,7 @@ const theme = createTheme({
 			fontSize: "1.9rem",
 			fontFamily: "Montserrat",
 			textTransform: "unset",
-			color: "#000",
+			color: "#575756",
 			[breakpoints.down("sm")]: {
 				fontSize: "4vw",
 			},
@@ -125,7 +125,7 @@ const theme = createTheme({
 			fontSize: "1.5rem",
 			fontFamily: "Montserrat",
 			fontWeight: 800,
-			color: "#000",
+			color: "#575756",
 		},
 		h6: {
 			fontSize: "1.2rem",
@@ -137,7 +137,7 @@ const theme = createTheme({
 		body1: {
 			fontSize: "1.1rem",
 			fontFamily: "Montserrat",
-			color: "#000",
+			color: "#575756",
 			paddingTop: 5,
 			paddingBottom: 5,
 			[breakpoints.down("sm")]: {
@@ -147,22 +147,22 @@ const theme = createTheme({
 		body2: {
 			fontFamily: "Montserrat",
 			fontSize: "1rem",
-			color: "#898C94",
+			color: "#575756",
 		},
 		caption: {
 			fontFamily: "Montserrat",
 			color: "#1D1D1B",
 		},
-		root: {
-			"& a": {
-				color: "#1D1D1B",
-				textDecoration: "none",
-				transition: "0.5s",
-				"&:hover": {
-					color: "black",
-				},
-			},
-		},
+		// root: {
+		// 	"& a": {
+		// 		color: "#1D1D1B",
+		// 		textDecoration: "none",
+		// 		transition: "0.5s",
+		// 		"&:hover": {
+		// 			color: "black",
+		// 		},
+		// 	},
+		// },
 		error: {
 			fontFamily: "Montserrat",
 			color: "#d32f2f",
@@ -171,13 +171,13 @@ const theme = createTheme({
 		title: {
 			fontFamily: "Montserrat",
 			fontSize: "3.5rem",
-			color: "#1D1D1B",
+			color: "#575756",
 		},
 		link: {
 			fontSize: "1.3rem",
 			fontFamily: "Montserrat",
 			fontWeight: 500,
-			color: "#1D1D1B",
+			color: "#575756",
 		},
 		footer: {
 			fontSize: "16px",
@@ -188,6 +188,7 @@ const theme = createTheme({
 			fontFamily: "Montserrat",
 			fontSize: '16px',
 			lineHeight: '16px',
+			fontWeight: '500',
 			textDecoration: "none",
 			color: '#575756',
 			textTransform: 'uppercase',

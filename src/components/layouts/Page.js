@@ -27,7 +27,8 @@ const Page = forwardRef(({ children, title = "", timeout=10, paddingTop=104, ...
 			{...rest}
 			style={{
 				backgroundColor: 'white',
-				position: 'relative'
+				position: 'relative',
+				minHeight: '100vh'
 			}}
 		>
 			<Helmet>
@@ -35,6 +36,7 @@ const Page = forwardRef(({ children, title = "", timeout=10, paddingTop=104, ...
 			</Helmet>
 			<motion.div
 				variants={variants} // Pass the variant object into Framer Motion
+				style={{height: '100vh'}}
 				initial="hidden" // Set the initial state to variants.hidden
 				animate="enter" // Animated state to variants.enter
 				exit="exit" // Exit state (used later) to variants.exit
@@ -45,6 +47,7 @@ const Page = forwardRef(({ children, title = "", timeout=10, paddingTop=104, ...
 						style={{
 							backgroundColor: '#eee',
 							overflow: 'hidden',
+							height: '100%'
 						}}
 					>
 						{children}

@@ -113,7 +113,7 @@ function Noticies(props) {
                                             }}
                                         >
                                             <NoticiaCustom sx={{}}  onClick={() => { navigate('/noticia/' + post?.slug) }}>
-                                                <img src={post.image} alt={post.title} style={{width: 200, height: 150}}/>
+                                                <img src={post.image} alt={post.title} style={{width: 200, height: 150, margin: 0}}/>
                                                 <Box p={'10px'} pl={'20px'}>
                                                     <Typography variant="body1">{post.day}</Typography>
                                                     <Typography variant="h3" fontWeight={'bold'}>{post.title}</Typography>

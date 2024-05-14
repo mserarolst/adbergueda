@@ -82,18 +82,18 @@ function TerceraPagina(props) {
                     overflowY: 'auto'
                 }}
             >
-                <Container sx={{maxWidth: '1200px'}}>
+                <Container maxWidth='xl' sx={{maxWidth: '1200px'}}>
                     <Grid 
                         container 
                         spacing={2} 
                         paddingTop={props.isMobile ? '90px' : 0}
                         sx={{
-                            maxWidth: (pages?.content == "" ? '800px' : "100%"),
+                            maxWidth: (pages?.childs?.length > 0 ? '830px' : "1200px"),
                             margin: 'auto',
                             padding: "100px 0"
                         }}
                     >
-                        {pages?.content == "" ? 
+                        {pages?.childs?.length > 0 ? 
                             <>
                                 <Grid item md={12} xs={12} >
                                     <Box sx={{background: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '10px'}}>
@@ -112,8 +112,22 @@ function TerceraPagina(props) {
                                                     height: '150px'
                                                 }}
                                             >
-                                                <Link href={(pagina?.external_link == "" ? pages?.slug+'/'+pagina?.url : pagina.external_link)}  mx={2} display={'flex'} padding={'10px'} sx={{textDecoration: 'none', margin: '0 !important', width: '100%'}}>
-                                                    <img src={pagina.image} alt="image" style={{width: '130px', height: '130px'}}/>
+                                                <a 
+                                                    href={(pagina?.no_link ? null : (pagina?.external_link == "" || pagina?.external_link == null ? pages?.slug+'/'+pagina?.url : pagina.external_link))}
+                                                    mx={2} 
+                                                    display={'flex'} 
+                                                    padding={'10px'}
+                                                    target={pagina?.external_link == "" || pagina?.external_link == null ? "" : "_blank"}
+                                                    style={{
+                                                        textDecoration: 'none',
+                                                        margin: '0 !important', 
+                                                        width: '100%',
+                                                        display: 'flex',
+                                                        margin: '10px',
+                                                        overflow: 'hidden'
+                                                        
+                                                    }}
+                                                >                                                    <img src={pagina.image} alt="image" style={{width: '130px', height: '130px', margin: 0}}/>
                                                     <Box
                                                         sx={{
                                                             marginLeft: '10px'
@@ -121,12 +135,13 @@ function TerceraPagina(props) {
                                                     >
                                                         <Typography variant="h3" height={'40px'} fontSize={'14px'} color={'#575757'} fontWeight={800}>{pagina.name}</Typography>
                                                         <Typography
+                                                            className="tercera-pagina"
                                                             fontSize={'12px'}
                                                             width={'100%'}
                                                             dangerouslySetInnerHTML={{ __html: pagina.description }}
                                                         ></Typography>
                                                     </Box>
-                                                </Link>
+                                                </a>
                                             </Box>
                                         </Grid>
                                     )
@@ -134,18 +149,18 @@ function TerceraPagina(props) {
                             </>
                             :
                             <>
-                                <Box sx={{background: 'white'}}>
-                                    {pages?.image_header != null ? <img src={pages?.image_header} alt="image_header" style={{width: '100%', objectFit: 'cover'}}/> : <></>}
+                                <Box sx={{marginTop: '90px', background: 'white'}}>
+                                    {pages?.image_header != null ? <Box sx={{width: '100%', height: 200, overflow: 'hidden'}}><img src={pages?.image_header} alt="image_header" style={{width: '100%', objectFit: 'cover', margin: 0}}/></Box> : <></>}
                                     {pages?.name != "" ? <Typography variant="h3" fontSize={'24px'} margin={'20px 0px'} padding={'40px 20px 0'} color={'#575757'} fontWeight={800}>{pages?.name}</Typography> : <></>}
                                     <Grid container sx={{position: 'relative'}}>
-                                        <Grid item md={8} xs={12}>
+                                        <Grid item md={9} xs={12}>
                                             <Typography
                                                 padding={2}
                                                 dangerouslySetInnerHTML={{ __html: pages?.content }}
                                             ></Typography>
                                         </Grid>
                                         {pages?.image_right != null ? 
-                                            <Grid item md={4} xs={12}>
+                                            <Grid item md={3} xs={12}>
                                                 {props.isMobile ? <></> : <img 
                                                     src={pages?.image_right} 
                                                     alt="image_header" 
@@ -153,9 +168,11 @@ function TerceraPagina(props) {
                                                         display: 'block', 
                                                         position: 'absolute',
                                                         right: '50px',
+                                                        top: '200px',
                                                         width: '200px',
                                                         height: '200px',
-                                                        borderRadius: '50%'
+                                                        borderRadius: '50%', 
+                                                        margin: 0
                                                     }}
                                                 />}
                                             </Grid> :
