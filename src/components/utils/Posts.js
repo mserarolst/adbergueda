@@ -11,6 +11,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { BorderRight } from "@mui/icons-material";
 
 
 export default function Posts({ posts, width, loading, isMobile }) {
@@ -89,7 +90,7 @@ export default function Posts({ posts, width, loading, isMobile }) {
                                 >
                                     <Box
                                         sx={{
-                                            backgroundColor: '#00000099',
+                                            backgroundColor: '#ffffff',
                                             position: 'absolute',
                                             bottom: 0,
                                             width: '100%',
@@ -97,11 +98,11 @@ export default function Posts({ posts, width, loading, isMobile }) {
                                         }}
                                     >
                                         <Box padding={'20px'}>
-                                            <Typography variant="h3" color={'white'}>
+                                            <Typography variant="h3" color={'black'}>
                                                 {post.title}
                                             </Typography>
-                                            <Typography variant="body1" color={'white'}>
-                                                {post.description?.substring(0, 100) + "..."}
+                                            <Typography variant="body1" color={'black'}>
+                                                {post.description?.substring(0, 50) + "..."}
                                             </Typography>
                                         </Box>
                                     </Box>
@@ -109,6 +110,39 @@ export default function Posts({ posts, width, loading, isMobile }) {
                         )
                     
                     })}
+                    
+
+                            <Box
+                                style={{
+                                    position: 'absolute',
+                                    width: '20px',
+                                    height: '100%',
+                                    left: '-30px',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    overflow: 'hidden'
+                                }}
+                            >
+                                {posts.map((post, index) => {
+                                    return (
+                                        <Box
+                                            key={index}
+                                            style={{
+                                                width: '10px',
+                                                height: '10px',
+                                                backgroundColor: selected == index ? 'white' : '#00000080',
+                                                marginBottom: '10px',
+                                                borderRadius: '100%',
+                                                cursor: 'pointer'
+                                            }}
+                                            onClick={() => {setSelected(index)}}
+                                        ></Box>
+                                        )
+                                    })}
+
+                            </Box>
+                        
                     </motion.div>
                 }
             </Box>

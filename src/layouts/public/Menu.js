@@ -49,7 +49,7 @@ const Menu = (props) => {
 								return (
 									<Box onClick={() => {navigate('/'+item.slug)}} key={index}  p={'10px'} display={'flex'} sx={{textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center'}}> 
 										<Typography variant="menu">{item.name}</Typography>
-											{('/'+item.slug) === window.location.pathname ? (
+											{window.location.pathname.includes('/'+item.slug) ? (
 												<motion.div
 													className="box"
 													initial={{ width: 0 }}

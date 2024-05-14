@@ -15,7 +15,7 @@ function App() {
 	const [web, setWeb] = useState([]);
 
 	function getIsMobile() {
-        return window.innerWidth < 1024;
+        return window.innerWidth < 1096;
     }
 
 
