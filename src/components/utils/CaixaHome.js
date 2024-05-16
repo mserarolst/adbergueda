@@ -1,16 +1,25 @@
-import { Box, Link, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 
-import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 export default function CaixaHome({ data, isMobile }) {
     const [scale, setScale] = useState(1);
-
+    const navigate = useNavigate();
     function onCaixa() {
         setScale(1.03);
     }
     function outCaixa() {
         setScale(1);
     }
+
+    function onClickCaixa() {
+        if (data?.external_link === "" || data?.external_link === null) {
+            navigate('/'+data?.url);
+        } else {
+            window.open(data.external_link, '_blank'); 
+        }
+    }
+
 	return (
             
         <Box 
@@ -32,10 +41,10 @@ export default function CaixaHome({ data, isMobile }) {
             onMouseEnter={onCaixa}
             onMouseLeave={outCaixa}
         >
-            <Link href={data?.external_link == "" || data?.external_link == null ? '/'+data?.url : data.external_link} target={data?.external_link == "" || data?.external_link == null ? "_self" : "_blank"}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100%'}}>
+            <Button onClick={() => {onClickCaixa()}}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100%'}}>
                 <img src={data?.icon} style={{width: '65px', height: '65px', margin: 0}}/>
-                <Typography variant="body1" color={"#fff"} textAlign={'center'}>{data?.name}</Typography>
-            </Link>
+                <Typography variant="caixa" color={"#fff"} textAlign={'center'}>{data?.name}</Typography>
+            </Button>
         </Box>
 	);
 }

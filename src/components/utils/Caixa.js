@@ -1,19 +1,31 @@
-import { Box, Link, Typography } from "@mui/material";
+import { Box, Button, Link, Typography } from "@mui/material";
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 export default function Caixa({ data, pages, isMobile }) {
     const [scale, setScale] = useState(1);
-
+    const navigate = useNavigate();
     function onCaixa() {
         setScale(1.03);
     }
     function outCaixa() {
         setScale(1);
     }
+    function onClickCaixa() {
+        if (data.external_link !== null && data.external_link !== "") {
+            if (data.internal_link) {
+                window.location.href = data.external_link;
+            } else {
+                window.open(data.external_link, '_blank'); 
+            }
+        } else {
+            navigate('/'+pages?.slug+'/'+data?.url);
+        }
+    }
 	return (
             
-        <Box 
+        <Box
             style={{ 
                 width: "100%", 
                 height: "100%", 
@@ -31,10 +43,10 @@ export default function Caixa({ data, pages, isMobile }) {
             onMouseEnter={onCaixa}
             onMouseLeave={outCaixa}
         >
-            <Link href={data?.external_link == "" || data?.external_link == null ? '/'+pages?.slug+'/'+data?.url : data.external_link} target={data?.external_link === null || data?.internal_link === false ? "_self" : "_blank"}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
+            <Button onClick={() => {onClickCaixa()}}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
                 <img src={data?.icon} style={{width: '65px', height: '65px', margin: 0}}/>
-                <Typography variant="body1" color={"#fff"} textAlign={'center'}>{data?.name}</Typography>
-            </Link>
+                <Typography variant="caixa" color={"#fff"} textAlign={'center'}>{data?.name}</Typography>
+            </Button>
         </Box>
 	);
 }

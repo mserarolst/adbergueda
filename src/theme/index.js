@@ -88,7 +88,7 @@ const theme = createTheme({
 			color: "#575756",
 			lineHeight: 0.9,
 			[breakpoints.down("sm")]: {
-				fontSize: "3.7rem",
+				fontSize: "1.5rem",
 			},
 			textTransform: "unset",
 		},
@@ -98,7 +98,7 @@ const theme = createTheme({
 			color: "#575756",
 			lineHeight: 0.9,
 			[breakpoints.down("sm")]: {
-				fontSize: "7vw",
+				fontSize: "1rem",
 			},
 			textTransform: "unset",
 			fontWeight: 500,
@@ -183,6 +183,16 @@ const theme = createTheme({
 			fontSize: "16px",
 			fontFamily: "Montserrat",
 			color: "#575756",
+		},
+		caixa: {
+			fontSize: "14px",
+			fontFamily: "Montserrat",
+			color: "#fff",
+			textTransform: 'uppercase',
+			[breakpoints.down("sm")]: {
+				fontSize: "12px",
+				textTransform: 'lowercase'
+			},
 		},
 		menu: {
 			fontFamily: "Montserrat",

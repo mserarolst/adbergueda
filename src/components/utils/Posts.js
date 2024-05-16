@@ -38,13 +38,13 @@ export default function Posts({ posts, width, loading, isMobile }) {
         );
 
         return () => {
-        resetTimeout();
+            resetTimeout();
         };
     }, [selected]);
     
 	return (        
             <Box height={'100%'} position={'relative'}>
-                
+                <AnimatePresence>
                 {
                     loading ?
 
@@ -61,7 +61,7 @@ export default function Posts({ posts, width, loading, isMobile }) {
                         <Box style={{ border: "1px solid #EEEEEC" }}>
                             <Skeleton height={466} variant="rectangular" animation="wave" sx={{ bgcolor: 'grey.600', border: 'none' }}/>
                         </Box>
-                    </motion.div> 
+                    </motion.div>
                     :
                     <motion.div initial={false} animate={{ opacity: 1 }} >
                     {posts.map((post, index) => {
@@ -145,6 +145,7 @@ export default function Posts({ posts, width, loading, isMobile }) {
                         
                     </motion.div>
                 }
+                </AnimatePresence>
             </Box>
             
 

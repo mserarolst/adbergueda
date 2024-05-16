@@ -85,3 +85,79 @@ img {
   font-size: 12px !important;
   text-align: left !important;
 }
+
+ul {
+  list-style: none;
+  height: 60px;
+  display: block;
+  outline: none;
+}
+
+.li-first {
+  display: block;
+  width: calc(100% / 2 - 30px);
+  float: left;
+  text-align: center;
+  background: #d1185a;
+  margin-right: 45px;
+  color: #fff;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 20px 0;
+  text-transform: uppercase;
+}
+
+.li-second {
+  display: block;
+  width: calc(100% / 4 - 30px);
+  float: left;
+  text-align: center;
+  background: #d1185a;
+  margin-right: 45px;
+  color: #fff;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 20px 0;
+  text-transform: uppercase;
+}
+
+.li-third {
+  display: block;
+  width: calc(100% / 4 - 30px);
+  float: left;
+  text-align: center;
+  background: #d1185a;
+  margin-right: 45px;
+  color: #fff;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 20px 0;
+  text-transform: uppercase;
+  margin-right: 0;
+}
+
+.printableIcon {
+  position: absolute;
+  right: 0;
+  background: #fff;
+  display: block;
+  width: 40px;
+  height: 40px;
+  text-align: center;
+  line-height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  color: #575756;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px / 1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}
