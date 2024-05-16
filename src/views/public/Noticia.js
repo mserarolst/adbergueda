@@ -120,7 +120,7 @@ function Noticia(props) {
                             :
                             <>
                                 <Box sx={{background: 'white'}}>
-                                    {pages?.image_header != null ? <img src={pages?.image_header.url} alt="image_header" style={{width: '100%', objectFit: 'cover'}}/> : <></>}
+                                    {pages?.image_header != null ? <img src={pages?.image_header.url} alt="image_header" style={{width: '100%', objectFit: 'cover', margin: 0}}/> : <></>}
                                     {pages?.title != "" ? <Typography variant="h3" fontSize={'24px'} margin={'20px 0px'} padding={'40px 20px 0'} color={'#575757'} fontWeight={800}>{pages?.title}</Typography> : <></>}
                                     <Grid container sx={{position: 'relative'}}>
                                         <Grid item md={8} xs={12}>
