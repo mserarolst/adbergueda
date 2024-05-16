@@ -23,6 +23,15 @@ const Menu = (props) => {
 		setMenu(null);
 	};
 
+	function onClickItemMenu(item) {
+		if (item === 'noticies') {
+			navigate('/noticies')
+			closeMenu()
+		} else if (item) {
+			navigate('/'+item.slug)
+			closeMenu()
+		}
+	}
 	return (
 			<Toolbar
 				style={{
@@ -99,29 +108,15 @@ const Menu = (props) => {
 								<Box sx={{display: "flex",  alignItems: 'flex-start', flexDirection: 'column'}}>
 									{props.menu?.map((item, index) => {
 										return (
-											<Box onClick={() => {navigate('/'+item.slug)}} key={index}  p={2} width={300} display={'flex'} sx={{borderTop: '2px solid', textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}> 
-												<Typography variant="menu">{item.name}</Typography>
-												{('/'+item.slug) === window.location.pathname ? (
-													<motion.div
-														className="box"
-														initial={{ width: 0 }}
-														animate={{ width: 50, backgroundColor: item.color, height: 2, display: 'flex', justifyContent: 'center', position: 'absolute', bottom: -3 }}
-													>
-													</motion.div>
-												) : null}
+											<Box onClick={() => {onClickItemMenu(item)}} key={index}  p={2} width={300} display={'flex'} sx={{borderTop: '2px solid', textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', backgroundColor: ('/'+item.slug) === window.location.pathname ? item.color : 'white'}}> 
+												<Typography variant="menu" color={('/'+item.slug) === window.location.pathname ? 'white' : '#333'}>{item.name}</Typography>
+												
 											</Box>
 										)
 									})}
-									<Box onClick={() => {navigate('/noticies')}}  p={2} width={300} display={'flex'} sx={{borderTop: '2px solid', textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
-										<Typography variant="menu">{'notícies'}</Typography>
-										{('/noticies') === window.location.pathname ? (
-											<motion.div
-												className="box"
-												initial={{ width: 0 }}
-												animate={{ width: 50, backgroundColor: '#cccccc', height: 2, display: 'flex', justifyContent: 'center', position: 'absolute', bottom: -3 }}
-											>
-											</motion.div>
-										) : null}
+									<Box onClick={() => {onClickItemMenu('noticies')}}  p={2} width={300} display={'flex'} sx={{borderTop: '2px solid', textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', backgroundColor: ('/noticies') === window.location.pathname ? '#ccc' : 'white'}}>
+										<Typography variant="menu" color={('/noticies') === window.location.pathname ? 'white' : '#333'}>{'notícies'}</Typography>
+										
 									</Box>
 									<Box p={2} width={300} display={'flex'} sx={{borderTop: '2px solid', borderBottom: '2px solid', textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}} 
 										onClick={() => {

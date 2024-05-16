@@ -66,7 +66,7 @@ function Noticies(props) {
                 display='flex' 
                 position={'relative'} 
                 height={'100vh'} 
-                width={'100%'} 
+                width={'auto'} 
                 margin={'auto'} 
                 sx={{
                     backgroundColor: "white",
@@ -76,10 +76,11 @@ function Noticies(props) {
                     overflowY: 'auto',
                 }}
             >
-                <Container maxWidth='md'>
+                <Container maxWidth={props.isMobile ? 'xs' : 'xl'} disableGutters={props.isMobile ? true : false}>
                     <Grid
-                        container 
+                        container={props.isMobile ? false : true}
                         spacing={2}
+                        width={'100%'}
                         sx={{
                             paddingTop: '100px',
                             paddingBottom: '100px'
@@ -137,8 +138,8 @@ function Noticies(props) {
                             </Box>
                         )}
                     </Grid>
+                    <XXSS social={props.web?.social} isMobile={props.isMobile}/>
                 </Container>
-                <XXSS social={props.web?.social}/>
                 <Box 
                     style={{ 
                         zIndex: 3,
