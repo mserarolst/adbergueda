@@ -26,7 +26,7 @@ export default function XXSS({ social, isMobile }) {
                 style={{ 
                     zIndex: 3,
                     transition: '.2s',
-                    width: '100%',
+                    width: '95%',
                     display: 'flex',
                     justifyContent: 'space-between',
                     marginTop: 30,

@@ -8,15 +8,14 @@ import Footer from "../../layouts/public/Footer";
 import XXSS from "./XXSS";
 import PrintIcon from '@mui/icons-material/Print';
 export default function Ofertes({ web, pages, isMobile }) {
-    const [idCollapse, setIdCollapse] = useState(null);
+    const [collapsedJobs, setCollapsedJobs] = useState({});
     const navigate = useNavigate();
     
     function onClickJob(id) {
-        if (idCollapse == id) {
-            setIdCollapse(null);
-        } else {
-            setIdCollapse(id)
-        }
+        setCollapsedJobs(prevState => ({
+            ...prevState,
+            [id]: !prevState[id]
+        }));
     }
 
 	return (
@@ -51,7 +50,7 @@ export default function Ofertes({ web, pages, isMobile }) {
                             <Grid item md={12} xs={12}>
                                 <Box sx={{background: 'transparent', height: '50px', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative'}}>
                                     <Typography variant="h1" fontSize={'24px'} fontWeight={500} textAlign={'center'} textTransform={'uppercase'}>{pages.name}</Typography>
-                                    <a class="printableIcon" target="blank" href="https://adbergueda.herokuapp.com/ofertes-de-feina.pdf"><PrintIcon htmlColor="#333"/></a>
+                                    <a class="printableIcon" target="blank" href="https://adbergueda.herokuapp.com/imprimir/ofertes-de-feina.pdf"><PrintIcon htmlColor="#333"/></a>
                                 </Box>
                             </Grid>
                             {isMobile ? <></> :
@@ -78,15 +77,15 @@ export default function Ofertes({ web, pages, isMobile }) {
                                                             <Typography variant="h2" fontSize={'19px'} fontWeight={500}>{'+ info'}</Typography>
                                                         </Box>
                                                     </Box>
-                                                    <Collapse in={job?.id === idCollapse} timeout="auto" sx={{ width: "100%", background: 'white', maxWidth: '100%', borderTop: '2px solid #333' }}>
-                                                        <Box>
-                                                            {job?.day != "" ? <Typography variant="h3" fontSize={'19px'} fontWeight={400} mt={2} ml={2}>{job?.day}</Typography> : <></>}
-                                                            {job?.description != "" ? <Typography variant="h3" fontSize={'19px'} fontWeight={800} mb={3} mt={3} ml={2}>{'Descripció:'}</Typography> : <></>}
-                                                            <div dangerouslySetInnerHTML={{ __html: job?.description }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat'}}></div>
-                                                            {job?.requirements != "" ? <Typography variant="h3" fontSize={'19px'} fontWeight={800} mb={1} ml={2}>{'Requisits:'}</Typography> : <></>}
-                                                            <div dangerouslySetInnerHTML={{ __html: job?.requirements }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat'}}></div>
-                                                            {job?.contact != "" ? <Typography variant="h3" fontSize={'19px'} fontWeight={800} mb={1} ml={2}>{'Contacte:'}</Typography> : <></>}
-                                                            <div dangerouslySetInnerHTML={{ __html: job?.contact }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat'}}></div>
+                                                    <Collapse in={collapsedJobs[job.id] || false} timeout="auto" sx={{ width: "100%", background: 'white', maxWidth: '100%', borderTop: '2px solid #333' }}>
+                                                    <Box>
+                                                            {job?.day != "" ? <Typography variant="h3" fontSize={'19px'} color={'#575756'} fontWeight={400} fontFamily={'Montserrat'} mt={2} ml={2}>{job?.day}</Typography> : <></>}
+                                                            {job?.description != "" ? <Typography variant="h3" fontSize={'19px'} color={'#575756'}  fontWeight={800} fontFamily={'Montserrat'} mb={3} mt={3} ml={2}>{'Descripció:'}</Typography> : <></>}
+                                                            <div dangerouslySetInnerHTML={{ __html: job?.description }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat', color:'#575756' }}></div>
+                                                            {job?.requirements != "" ? <Typography variant="h3" fontSize={'19px'} fontWeight={800} mb={1} ml={2} color={'#575756'} fontFamily={'Montserrat'} >{'Requisits:'}</Typography> : <></>}
+                                                            <div dangerouslySetInnerHTML={{ __html: job?.requirements }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat', color:'#575756'}}></div>
+                                                            {job?.contact != "" ? <Typography variant="h3" fontSize={'19px'} color={'#575756'}  fontWeight={800} mb={1} ml={2} fontFamily={'Montserrat'}>{'Contacte:'}</Typography> : <></>}
+                                                            <div dangerouslySetInnerHTML={{ __html: job?.contact }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat', color:'#575756'}}></div>
                                                         </Box>
                                                     </Collapse>
                                                 </Box>

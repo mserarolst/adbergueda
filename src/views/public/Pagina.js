@@ -113,7 +113,7 @@ function Pagina(props) {
                         container 
                         spacing={2}
                         paddingTop={props.isMobile ? '90px' : 0}
-                        width={'100%'}
+                        width={props.isMobile ? '100vw' : '100%'}
                     >
                         <AnimatePresence>
                         {pages?.childs?.length > 0 ? 
@@ -170,7 +170,7 @@ function Pagina(props) {
                             <>
                                 <Box sx={{marginTop: props.isMobile ? 0 : "90px", marginBottom: props.isMobile ? 0 : "90px", background: 'white', paddingBottom: '100px', marginBottom: '50px'}}>
                                     {pages?.image_header != null ? <Box sx={{width: '100%', height: props.isMobile ? 'auto' : 200, overflow: 'hidden'}}><img src={pages?.image_header} alt="image_header" style={{width: '100%', objectFit: 'cover', margin: 0}}/></Box> : <></>}
-                                    {pages?.name != "" ? <Typography variant="h3" fontSize={'24px'} margin={'20px 0px'} padding={'40px 20px 0'} color={'#575757'} fontWeight={800}>{pages.name}</Typography> : <></>}
+                                    {pages?.name != "" ? <Typography variant="h3" fontSize={'24px'} margin={'20px 0px'} padding={'40px 20px 0'} color={'#575757'} fontWeight={700}>{pages.name}</Typography> : <></>}
                                     <Grid container sx={{position: 'relative'}}>
                                         <Grid item md={8} xs={12}>
                                             <Typography

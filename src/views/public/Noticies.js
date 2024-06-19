@@ -60,7 +60,7 @@ function Noticies(props) {
 
     
 	return (
-		<Page title="ADBerguedà" timeout={3000} padding={10}>
+		<Page title="ADBerguedà" timeout={1000} padding={10}>
 			<Box 
                 id="container"
                 display='flex' 
@@ -76,7 +76,7 @@ function Noticies(props) {
                     overflowY: 'auto',
                 }}
             >
-                <Container maxWidth={props.isMobile ? 'xs' : 'xl'} disableGutters={props.isMobile ? true : false}>
+                <Container maxWidth={props.isMobile ? 'xs' : 'md'} disableGutters={props.isMobile ? true : false}>
                     <Grid
                         container={props.isMobile ? false : true}
                         spacing={2}
@@ -86,6 +86,46 @@ function Noticies(props) {
                             paddingBottom: '100px'
                         }}
                     >
+                        {props.isMobile ? <Box 
+                            style={{ 
+                                zIndex: 3,
+                                position: "relative",
+                                transition: '.2s',
+                                width: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                marginBottom: '20px'
+                            }}
+                        >
+                            <Button 
+                                variant="contained" 
+                                color="info" 
+                                sx={{
+                                    background: (highlight ? 'white' : '#cdcdcd'),
+                                    fontFamily: 'Montserrat',
+                                    width: '50%',
+                                    height: '46px',
+                                    borderRadius: 0
+                                }}
+                                onClick={() => {
+                                    setHighlight(false)
+                                }}
+                            >Notícies</Button>
+                            <Button 
+                                variant="contained" 
+                                color="info"
+                                sx={{
+                                    background: (highlight ? '#cdcdcd' : 'white'),
+                                    fontFamily: 'Montserrat',
+                                    width: '50%',
+                                    height: '46px',
+                                    borderRadius: 0
+                                }}
+                                onClick={() => {
+                                    setHighlight(true)
+                                }}
+                            >Destacats</Button>
+                        </Box> : <></>}
                         {posts?.map((post, index) => {
                             if (count < limit && post.highlight == highlight) {
                                 count = count + 1
@@ -110,7 +150,8 @@ function Noticies(props) {
                                                 width: '100%',
                                                 height: 150,
                                                 marginBottom: '20px',
-                                                background: 'white'
+                                                background: 'white',
+                                                overflow: 'hidden'
                                             }}
                                         >
                                             <NoticiaCustom sx={{}}  onClick={() => { navigate('/noticia/' + post?.slug) }}>
@@ -118,7 +159,7 @@ function Noticies(props) {
                                                 <Box p={'10px'} pl={'20px'}>
                                                     <Typography variant="body1">{post.day}</Typography>
                                                     <Typography variant="h3" fontWeight={'bold'}>{post.title}</Typography>
-                                                    <Typography variant="body1">{post.description?.substring(0, 80) + "..."}</Typography>
+                                                    <Typography variant="body1">{post.description?.substring(0, 270) + "..."}</Typography>
                                                 </Box>
                                             </NoticiaCustom>
                                         </Grid>
@@ -140,7 +181,7 @@ function Noticies(props) {
                     </Grid>
                     <XXSS social={props.web?.social} isMobile={props.isMobile}/>
                 </Container>
-                <Box 
+                {props.isMobile ? <></> : <Box 
                     style={{ 
                         zIndex: 3,
                         position: "fixed",
@@ -155,26 +196,34 @@ function Noticies(props) {
                 >
                      <Button 
                         variant="contained" 
-                        color="info" 
                         sx={{
-                            background: (highlight ? 'white' : '#cdcdcd')
+                            background: (highlight ? 'white' : '#cdcdcd'),
+                            fontFamily: 'Montserrat',
+                            height: '60px',
+                            textTransform: 'capitalize',
+                            fontSize: '16px',
+                            color: '#575756'
                         }}
                         onClick={() => {
                             setHighlight(false)
                         }}
                     >Notícies</Button>
                     <Button 
-                        variant="contained" 
-                        color="info"
+                        variant="contained"
                         sx={{
                             background: (highlight ? '#cdcdcd' : 'white'),
-                            marginTop: '10px'
+                            marginTop: '10px',
+                            fontFamily: 'Montserrat',
+                            height: '60px',
+                            textTransform: 'capitalize',
+                            fontSize: '16px',
+                            color: '#575756'
                         }}
                         onClick={() => {
                             setHighlight(true)
                         }}
                     >Destacats</Button>
-                </Box>
+                </Box>}
 			    <Footer text_footer={props.web?.text_footer} subtext_footer={props.web?.subtext_footer} color={pages?.main_color} sponsors={props.web?.sponsors}/>
             </Box>
 		</Page>

@@ -71,8 +71,8 @@ export default function Posts({ posts, width, loading, isMobile }) {
                                 <Box
                                     style={{
                                         backgroundImage: `url(`+post.image+`)`,
-                                        backgroundSize: "cover",
-                                        backgroundPosition: "center",
+                                        // backgroundSize: "cover",
+                                        backgroundPositionX: "center",
                                         height: "466px",
                                         backgroundColor: 'white',
                                         position: 'absolute',
@@ -98,10 +98,10 @@ export default function Posts({ posts, width, loading, isMobile }) {
                                         }}
                                     >
                                         <Box padding={'20px'}>
-                                            <Typography variant="h3" color={'black'}>
+                                            <Typography variant="h3" color={'black'} fontFamily={'Montserrat'}>
                                                 {post.title}
                                             </Typography>
-                                            <Typography variant="body1" color={'black'}>
+                                            <Typography variant="body1" color={'black'} fontFamily={'Montserrat'}>
                                                 {post.description?.substring(0, 50) + "..."}
                                             </Typography>
                                         </Box>

@@ -120,7 +120,7 @@ function QuartaPagina(props) {
                                                             marginLeft: '10px'
                                                         }}
                                                     >
-                                                        <Typography variant="h3" height={'40px'} fontSize={'14px'} color={'#575757'} fontWeight={800}>{pagina.name}</Typography>
+                                                        <Typography variant="h3" height={'40px'} fontSize={'14px'} color={'#575757'} fontWeight={700}>{pagina.name}</Typography>
                                                         <Typography
                                                             className="segona-pagina"
                                                             fontSize={'12px'}

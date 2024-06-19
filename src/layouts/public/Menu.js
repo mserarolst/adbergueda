@@ -36,7 +36,7 @@ const Menu = (props) => {
 			<Toolbar
 				style={{
 					backgroundColor: 'white', 
-					height: 60,
+					height: 70,
 					display: 'flex',
 					justifyContent: 'space-between',
 					paddingLeft: 0

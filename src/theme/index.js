@@ -96,20 +96,21 @@ const theme = createTheme({
 			fontSize: "3rem",
 			fontFamily: "Montserrat",
 			color: "#575756",
+			fontWeight: 700,
 			lineHeight: 0.9,
 			[breakpoints.down("sm")]: {
 				fontSize: "1rem",
 			},
-			textTransform: "unset",
-			fontWeight: 500,
+			textTransform: "unset"
 		},
 		h3: {
-			fontSize: "20px",
+			fontSize: "16px",
 			fontFamily: "Montserrat",
+			fontWeight: 700,
 			textTransform: "unset",
 			color: "#575756",
 			[breakpoints.down("sm")]: {
-				fontSize: "1rem",
+				fontSize: "14px",
 			},
 		},
 		h4: {
@@ -135,13 +136,13 @@ const theme = createTheme({
 			textTransform: "unset",
 		},
 		body1: {
-			fontSize: "1.1rem",
+			fontSize: "14px",
 			fontFamily: "Montserrat",
 			color: "#575756",
 			paddingTop: 5,
 			paddingBottom: 5,
 			[breakpoints.down("sm")]: {
-				fontSize: "0.8rem",
+				fontSize: "12px",
 			},
 		},
 		body2: {
@@ -198,7 +199,7 @@ const theme = createTheme({
 			fontFamily: "Montserrat",
 			fontSize: '16px',
 			lineHeight: '16px',
-			fontWeight: '500',
+			fontWeight: '400',
 			textDecoration: "none",
 			color: '#575756',
 			textTransform: 'uppercase',

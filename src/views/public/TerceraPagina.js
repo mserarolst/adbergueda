@@ -97,7 +97,7 @@ function TerceraPagina(props) {
                             <>
                                 <Grid item md={12} xs={12} >
                                     <Box sx={{background: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '10px'}}>
-                                        <Typography variant="h2" fontSize={'24px'} fontWeight={800} textAlign={'center'}>{pages?.name}</Typography>
+                                        <Typography variant="h2" fontSize={'24px'} fontWeight={700} textAlign={'center'}>{pages?.name}</Typography>
                                     </Box>
                                 </Grid>
                                 {pagines.map((pagina, index) => {
@@ -133,7 +133,7 @@ function TerceraPagina(props) {
                                                             marginLeft: '10px'
                                                         }}
                                                     >
-                                                        <Typography variant="h3" height={'40px'} fontSize={'14px'} color={'#575757'} fontWeight={800}>{pagina.name}</Typography>
+                                                        <Typography variant="h3" height={'40px'} fontSize={'14px'} color={'#575757'} fontWeight={700}>{pagina.name}</Typography>
                                                         <Typography
                                                             className="tercera-pagina"
                                                             fontSize={'12px'}
@@ -151,7 +151,7 @@ function TerceraPagina(props) {
                             <>
                                 <Box sx={{marginTop: props.isMobile ? '0' : '90px', marginBottom: props.isMobile ? 0 : "90px", background: 'white'}}>
                                     {pages?.image_header != null ? <Box sx={{width: '100%', height: props.isMobile ? 'auto' : 200, overflow: 'hidden'}}><img src={pages?.image_header} alt="image_header" style={{width: '100%', objectFit: 'cover', margin: 0}}/></Box> : <></>}
-                                    {pages?.name != "" ? <Typography variant="h3" fontSize={'24px'} margin={'20px 0px'} padding={'40px 20px 0'} color={'#575757'} fontWeight={800}>{pages?.name}</Typography> : <></>}
+                                    {pages?.name != "" ? <Typography variant="h3" fontSize={'24px'} margin={'20px 0px'} padding={'40px 20px 0'} color={'#575757'} fontWeight={700}>{pages?.name}</Typography> : <></>}
                                     <Grid container sx={{position: 'relative'}}>
                                         <Grid item md={9} xs={12}>
                                             <Typography
