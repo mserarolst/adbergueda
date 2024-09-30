@@ -72,7 +72,7 @@ function Pagina(props) {
 
     
 	return (
-		<Page title="ADBerguedà" timeout={3000} padding={10}>
+		<Page title="Agència de desenvolupament del Berguedà" timeout={3000} padding={10}>
 			{loading ? 
             <Box
                 style={{

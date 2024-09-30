@@ -32,7 +32,7 @@ const Page = forwardRef(({ children, title = "", timeout=10, paddingTop=104, ...
 			}}
 		>
 			<Helmet>
-				<title>{title}</title>
+				<title>{'Agència de desenvolupament del Berguedà'}</title>
 			</Helmet>
 			<motion.div
 				variants={variants} // Pass the variant object into Framer Motion

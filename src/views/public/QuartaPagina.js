@@ -54,7 +54,7 @@ function QuartaPagina(props) {
 
     
 	return (
-		<Page title="ADBerguedà" timeout={3000} padding={10} paddingTop={60}>
+		<Page title="Agència de desenvolupament del Berguedà" timeout={3000} padding={10} paddingTop={60}>
 			<Box 
                 display={props.isMobile ? 'block' : 'flex'}
                 position={'relative'} 
