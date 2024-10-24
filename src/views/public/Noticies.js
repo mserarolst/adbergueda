@@ -159,7 +159,7 @@ function Noticies(props) {
                                                 <Box p={'10px'} pl={'20px'}>
                                                     <Typography variant="body1">{post.day}</Typography>
                                                     <Typography variant="h3" fontWeight={'bold'}>{post.title}</Typography>
-                                                    <Typography variant="body1">{post.description?.substring(0, 270) + "..."}</Typography>
+                                                    <Typography variant="body1" fontSize={'12px'}>{post.description?.substring(0, props.isMobile ? 200 : 300) + "..."}</Typography>
                                                 </Box>
                                             </NoticiaCustom>
                                         </Grid>
