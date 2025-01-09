@@ -118,7 +118,7 @@ function Pagina(props) {
                         <AnimatePresence>
                         {pages?.childs?.length > 0 ? 
                             <>
-                                <Grid item md={6} xs={12} sx={{height:'482px'}} order={{ xs: 2, sm: 1 }}>
+                                <Grid item md={6} xs={12} sx={{height:'482px'}} order={{ xs: 2, sm: 2, md: 1 }}>
                                     <Box ref={div} width={'100%'} height={'482px'}>
                                                 {pages.left_content != "" ? 
                                                     <motion.div
@@ -144,7 +144,7 @@ function Pagina(props) {
                                                 }
                                     </Box>
                                 </Grid>
-                                <Grid item md={6} xs={12} order={{ xs: 1, sm: 2 }}>
+                                <Grid item md={6} xs={12} order={{ xs: 1, sm: 1, md: 2 }}>
                                     <motion.div
                                         className="box"
                                         initial={{ opacity: 0, scale: 0.5 }}

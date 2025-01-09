@@ -12,3 +12,14 @@ code {
     monospace;
 }
 
+span {
+  font-family: Montserrat !important;
+}
+
+ul, ol {
+  list-style: initial; /* Muestra las viñetas o números predeterminados */
+  margin: 0 0 1em 1.5em; /* Ajusta el espaciado de las listas si es necesario */
+  padding: 0;
+}
+
+

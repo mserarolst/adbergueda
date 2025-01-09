@@ -7,7 +7,7 @@ import TwitterIcon from '@mui/icons-material/Twitter';
 import YouTubeIcon from '@mui/icons-material/YouTube';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-
+import XIcon from '@mui/icons-material/X';
 export default function XXSS({ social, isMobile }) {
     const [marginRightBox, setMarginRightBox] = useState(-250);
     const [marginRightIcon, setMarginRightIcon] = useState(40);
@@ -37,7 +37,7 @@ export default function XXSS({ social, isMobile }) {
                     <FacebookIcon sx={{width: 25, height: 25, transition: '.3s'}}/>
                 </Link>
                 <Link href={social?.twitter} target={"__blank"} display={'flex'} sx={{cursor: 'pointer', padding: '10px', borderRadius: '100px', textDecoration: 'none', justifyContent: 'center', alignItems: 'center', backgroundColor: 'white', width: 30, height: 30}}>
-                    <TwitterIcon sx={{width: 25, height: 25, transition: '.3s'}}/>
+                    <XIcon sx={{width: 25, height: 25, transition: '.3s'}}/>
                 </Link>
                 <Link href={social?.youtube} target={"__blank"} display={'flex'} sx={{cursor: 'pointer', padding: '10px', borderRadius: '100px', textDecoration: 'none', justifyContent: 'center', alignItems: 'center', backgroundColor: 'white', width: 30, height: 30}}>
                     <YouTubeIcon sx={{width: 25, height: 25, transition: '.3s'}}/>
@@ -72,7 +72,7 @@ export default function XXSS({ social, isMobile }) {
                     <Typography variant="body1" color={"#000"} textAlign={'center'} fontSize={'16px'}>Facebook</Typography>
                 </Link>
                 <Link href={social?.twitter} target={"__blank"} display={'flex'} sx={{cursor: 'pointer', marginTop: '20px', padding: '10px', paddingRight: '20px', borderRadius: '100px', textDecoration: 'none', justifyContent: 'flex-start', alignItems: 'center', backgroundColor: 'white'}}>
-                    <TwitterIcon sx={{width: 25, height: 25, marginRight: marginRightIcon+'px', transition: '.3s'}}/>
+                    <XIcon sx={{width: 25, height: 25, marginRight: marginRightIcon+'px', transition: '.3s'}}/>
                     <Typography variant="body1" color={"#000"} textAlign={'center'} fontSize={'16px'}>Twitter</Typography>
                 </Link>
                 <Link href={social?.youtube} target={"__blank"} display={'flex'} sx={{cursor: 'pointer', marginTop: '20px', padding: '10px', paddingRight: '20px', borderRadius: '100px', textDecoration: 'none', justifyContent: 'flex-start', alignItems: 'center', backgroundColor: 'white'}}>

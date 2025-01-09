@@ -43,7 +43,21 @@ export default function Caixa({ data, pages, isMobile }) {
             onMouseEnter={onCaixa}
             onMouseLeave={outCaixa}
         >
-            <Button onClick={() => {onClickCaixa()}}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
+            <Button 
+                onClick={() => {onClickCaixa()}}  
+                mx={2} 
+                display={'flex'} 
+                sx={{
+                    textDecoration: 'none', 
+                    display: 'flex', 
+                    flexDirection: 'column', 
+                    justifyContent: 'center', 
+                    alignItems: 'center',
+                    background: data?.background,
+                    "&:hover": {
+                        background: data?.background,
+                    },
+                }}>
                 <img src={data?.icon} style={{width: '65px', height: '65px', margin: 0}}/>
                 <Typography variant="caixa" color={"#fff"} textAlign={'center'}>{data?.name}</Typography>
             </Button>

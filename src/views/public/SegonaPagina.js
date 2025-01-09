@@ -99,7 +99,7 @@ function SegonaPagina(props) {
                                 maxWidth: (pages?.childs?.length > 0 ? '830px' : "1200px"),
                                 margin: 'auto',
                                 width: '100%',
-                                marginTop: '50px'
+                                marginTop: props.isMobile ? '0px' :  '50px'
                             }}
                         >
                             {props.isMobile ? 
@@ -197,7 +197,7 @@ function SegonaPagina(props) {
                                     })}
                                 </> : 
                                 <>
-                                    <Box sx={{marginTop: props.isMobile ? 0 : "90px", marginBottom: props.isMobile ? 0 : "90px", background: 'white'}}>
+                                    <Box sx={{marginTop: props.isMobile ? 0 : "90px", marginBottom: props.isMobile ? 0 : "90px", background: 'white', paddingBottom: 8}}>
                                         {pages?.image_header != null ? <Box sx={{width: '100%', height: props.isMobile ? 'auto' : 200, overflow: 'hidden'}}><img src={pages?.image_header} alt="image_header" style={{width: '100%', objectFit: 'cover', margin: 0}}/></Box> : <></>}
                                         {pages?.name != "" ? <Typography variant="h3" fontSize={'24px'} margin={'20px 0px'} padding={'40px 20px 0'} color={'#575757'} fontWeight={700}>{pages.name}</Typography> : <></>}
                                         <Grid container sx={{position: 'relative'}}>

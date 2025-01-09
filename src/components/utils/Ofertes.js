@@ -81,11 +81,11 @@ export default function Ofertes({ web, pages, isMobile }) {
                                                         <Box>
                                                             {job?.day != "" ? <Typography variant="h3" fontSize={'19px'} color={'#575756'} fontWeight={400} fontFamily={'Montserrat'} mt={2} ml={2}>{job?.day}</Typography> : <></>}
                                                             {job?.description != "" ? <Typography variant="h3" fontSize={'19px'} color={'#575756'}  fontWeight={800} fontFamily={'Montserrat'} mb={3} mt={3} ml={2}>{'Descripció:'}</Typography> : <></>}
-                                                            <div dangerouslySetInnerHTML={{ __html: job?.description }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat', color:'#575756' }}></div>
+                                                            <div dangerouslySetInnerHTML={{ __html: job?.description }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat !important', color:'#575756' }}></div>
                                                             {job?.requirements != "" ? <Typography variant="h3" fontSize={'19px'} fontWeight={800} mb={1} ml={2} color={'#575756'} fontFamily={'Montserrat'} >{'Requisits:'}</Typography> : <></>}
-                                                            <div dangerouslySetInnerHTML={{ __html: job?.requirements }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat', color:'#575756'}}></div>
+                                                            <div dangerouslySetInnerHTML={{ __html: job?.requirements }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat !important', color:'#575756'}}></div>
                                                             {job?.contact != "" ? <Typography variant="h3" fontSize={'19px'} color={'#575756'}  fontWeight={800} mb={1} ml={2} fontFamily={'Montserrat'}>{'Contacte:'}</Typography> : <></>}
-                                                            <div dangerouslySetInnerHTML={{ __html: job?.contact }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat', color:'#575756'}}></div>
+                                                            <div dangerouslySetInnerHTML={{ __html: job?.contact }} style={{marginLeft: 18, marginBottom: 40, fontFamily: 'Montserrat !important', color:'#575756'}}></div>
                                                         </Box>
                                                     </Collapse>
                                                 </Box>

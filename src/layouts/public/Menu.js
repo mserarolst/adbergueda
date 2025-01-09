@@ -9,11 +9,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import '../../App.css';
 import Close from "@mui/icons-material/Close";
 import IconMenu from "@mui/icons-material/Menu";
+import { useLocalStorage } from "usehooks-ts";
 const Menu = (props) => {
 
 	const navigate = useNavigate();
-	const [selectedTab, setSelectedTab] = useState(null);
+	const [selectedMenu, setSelectedMenu] = useLocalStorage('menu', 0);
 	const [menu, setMenu] = useState(false);
+
+	useEffect(() => {
+        if (selectedMenu != 0 && window.location.pathname === "/") {
+            setSelectedMenu(0);
+        }
+    }, []);
 	
 	const openMenu = (event) => {
 		setMenu((prev) => !prev);
@@ -24,6 +31,7 @@ const Menu = (props) => {
 	};
 
 	function onClickItemMenu(item) {
+		setSelectedMenu(item.position);
 		if (item === 'noticies') {
 			navigate('/noticies')
 			closeMenu()
@@ -56,9 +64,9 @@ const Menu = (props) => {
 						<Box sx={{display: "flex",  alignItems: 'center'}}>
 							{props.menu?.map((item, index) => {
 								return (
-									<Box onClick={() => {navigate('/'+item.slug)}} key={index}  p={'10px'} display={'flex'} sx={{textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center'}}> 
+									<Box onClick={() => {onClickItemMenu(item)}} key={index}  p={'10px'} display={'flex'} sx={{textDecoration: 'none', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center'}}> 
 										<Typography variant="menu">{item.name}</Typography>
-											{window.location.pathname.includes('/'+item.slug) ? (
+											{(index + 1 == selectedMenu) ? (
 												<motion.div
 													className="box"
 													initial={{ width: 0 }}
@@ -69,7 +77,7 @@ const Menu = (props) => {
 									</Box>
 								)
 							})}
-							<Box onClick={() => {navigate('/noticies')}}  p={'10px'} display={'flex'} sx={{textDecoration: 'none', justifyContent: 'center', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}> 
+							<Box onClick={() => {onClickItemMenu('noticies')}}  p={'10px'} display={'flex'} sx={{textDecoration: 'none', justifyContent: 'center', alignItems: 'center', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}> 
 								<Typography variant="menu">{'notícies'}</Typography>
 								{('/noticies') === window.location.pathname ? (
 									<motion.div
