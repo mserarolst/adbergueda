@@ -2,7 +2,7 @@ import { Box, Button, Typography } from "@mui/material";
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-export default function CaixaHome({ data, isMobile }) {
+export default function CaixaHome({ data, isMobile, onClickItemMenu }) {
     const [scale, setScale] = useState(1);
     const navigate = useNavigate();
     function onCaixa() {
@@ -12,12 +12,13 @@ export default function CaixaHome({ data, isMobile }) {
         setScale(1);
     }
 
-    function onClickCaixa() {
-        if (data?.external_link === "" || data?.external_link === null) {
-            navigate('/'+data?.url);
-        } else {
-            window.open(data.external_link, '_blank'); 
-        }
+    function onClickCaixa(item) {
+        // if (data?.external_link === "" || data?.external_link === null) {
+        //     navigate('/'+data?.url);
+        // } else {
+        //     window.open(data.external_link, '_blank'); 
+        // }
+        onClickItemMenu(item)
     }
 
 	return (
@@ -26,7 +27,7 @@ export default function CaixaHome({ data, isMobile }) {
             style={{ 
                 width: "100%", 
                 height: "100%", 
-                background: data?.background, 
+                background: data?.color, 
                 display: 'flex', 
                 justifyContent: 'center',
                 alignItems: 'center',
@@ -41,8 +42,8 @@ export default function CaixaHome({ data, isMobile }) {
             onMouseEnter={onCaixa}
             onMouseLeave={outCaixa}
         >
-            <Button onClick={() => {onClickCaixa()}}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100%'}}>
-                <img src={data?.icon} style={{width: '65px', height: '65px', margin: 0}}/>
+            <Button onClick={() => {onClickItemMenu(data)}}  mx={2} display={'flex'} sx={{textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100%'}}>
+                <img src={data?.icon?.url} style={{width: '65px', height: '65px', margin: 0}}/>
                 <Typography variant="caixa" color={"#fff"} textAlign={'center'}>{data?.name}</Typography>
             </Button>
         </Box>

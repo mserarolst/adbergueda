@@ -73,7 +73,7 @@ export default function XXSS({ social, isMobile }) {
                 </Link>
                 <Link href={social?.twitter} target={"__blank"} display={'flex'} sx={{cursor: 'pointer', marginTop: '20px', padding: '10px', paddingRight: '20px', borderRadius: '100px', textDecoration: 'none', justifyContent: 'flex-start', alignItems: 'center', backgroundColor: 'white'}}>
                     <XIcon sx={{width: 25, height: 25, marginRight: marginRightIcon+'px', transition: '.3s'}}/>
-                    <Typography variant="body1" color={"#000"} textAlign={'center'} fontSize={'16px'}>Twitter</Typography>
+                    <Typography variant="body1" color={"#000"} textAlign={'center'} fontSize={'16px'}>X</Typography>
                 </Link>
                 <Link href={social?.youtube} target={"__blank"} display={'flex'} sx={{cursor: 'pointer', marginTop: '20px', padding: '10px', paddingRight: '20px', borderRadius: '100px', textDecoration: 'none', justifyContent: 'flex-start', alignItems: 'center', backgroundColor: 'white'}}>
                     <YouTubeIcon sx={{width: 25, height: 25, marginRight: marginRightIcon+'px', transition: '.3s'}}/>

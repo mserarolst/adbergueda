@@ -8,10 +8,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import Footer from "../../layouts/public/Footer";
 import CaixaHome from "../../components/utils/CaixaHome";
 import XXSS from "../../components/utils/XXSS";
+import { useLocalStorage } from "usehooks-ts";
+import { useNavigate } from "react-router-dom";
 
 function Home(props) {
 
+    const navigate = useNavigate();
     const [loading, setLoading] = useState(true);
+	const [selectedMenu, setSelectedMenu] = useLocalStorage('menu', 0);
     const [pages, setPages] = useState([]);
     const [menu, setMenu] = useState([]);
     const [background, setBackground] = useState([]);
@@ -62,6 +66,15 @@ function Home(props) {
                 return 4
         }
     }
+
+    function onClickItemMenu(item) {
+		setSelectedMenu(item.position);
+		if (item === 'noticies') {
+			navigate('/noticies')
+		} else if (item) {
+			navigate('/'+item.slug)
+		}
+	}
     
     return (
         <Page title="ADBerguedà" timeout={3000} padding={10}>
@@ -105,10 +118,10 @@ function Home(props) {
                                 }}
                             >
                                 <Grid container spacing={props.isMobile ? 0 : 1}>
-                                    {menu?.map((pagina, index) => {
+                                    {props.web?.menu?.map((pagina, index) => {
                                         return (
-                                            <Grid key={index} item md={getGridSize(pagina?.size)} xs={getGridSize(pagina?.size)}>
-                                                <CaixaHome data={pagina} isMobile={props.isMobile}/>
+                                            <Grid key={index} item md={getGridSize(pagina?.button_size)} xs={getGridSize(pagina?.button_size)}>
+                                                <CaixaHome data={pagina} isMobile={props.isMobile} onClickItemMenu={onClickItemMenu}/>
                                             </Grid>
                                         )
                                     })}
