@@ -4,6 +4,28 @@ import moment from "moment";
 //const url = "http://127.0.0.1:8000/api/";
 const url = "https://adbergueda.herokuapp.com//api/v1/";
 
+// L'antic contenidor S3 (adbergueda) està desactivat (AllAccessDisabled).
+// Els fitxers es van migrar a adbergueda-web, però alguns continguts encara hi apunten.
+// Reescrivim les URL a totes les respostes de l'API (http, https o sense protocol).
+const OLD_BUCKET = /(?:https?:)?(?:\/\/)?adbergueda\.s3\.amazonaws\.com/g;
+const NEW_BUCKET = "https://adbergueda-web.s3.amazonaws.com";
+
+const fixOldBucketUrls = (data) => {
+	if (typeof data === "string") return data.replace(OLD_BUCKET, NEW_BUCKET);
+	if (Array.isArray(data)) return data.map(fixOldBucketUrls);
+	if (data && typeof data === "object") {
+		return Object.fromEntries(
+			Object.entries(data).map(([k, v]) => [k, fixOldBucketUrls(v)])
+		);
+	}
+	return data;
+};
+
+axios.interceptors.response.use((response) => {
+	response.data = fixOldBucketUrls(response.data);
+	return response;
+});
+
 const Login = async (email, password) => {
 	let message;
 	await axios
