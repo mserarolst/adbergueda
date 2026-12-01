@@ -53,7 +53,7 @@ function SegonaPagina(props) {
             setPages(result);
         }
         obtenirPages();
-      }, []);
+      }, [id]);
 	
 	function getGridSize(size) {
         switch (size) {
@@ -161,7 +161,7 @@ function SegonaPagina(props) {
                                                     }}
                                                 >
                                                     <a 
-                                                        href={(pagina?.no_link ? null : (pagina?.external_link == "" || pagina?.external_link == null ? pages?.slug+'/'+pagina?.url : pagina.external_link))}
+                                                        href={(pagina?.no_link ? null : (pagina?.external_link == "" || pagina?.external_link == null ? '/'+name+'/'+id+'/'+pagina?.url : pagina.external_link))}
                                                         mx={2} 
                                                         display={'flex'} 
                                                         padding={'10px'}

@@ -499,7 +499,19 @@ const getCookie = (name) => {
     return cookieValue;
 };
 
+// Retorna la ruta completa d'una pàgina (p. ex. "territori/projectes-territorials")
+// buscant-la pel nom al cercador. Retorna null si no la troba.
+const getCanonicalPath = async (page) => {
+	if (!page?.name || !page?.slug) return null;
+	const { result } = await get("search?text=" + encodeURIComponent(page.name));
+	const found = result?.pages?.find(
+		(p) => typeof p?.path === "string" && p.path.split("/").pop() === page.slug
+	);
+	return found ? found.path : null;
+};
+
 export {
+	getCanonicalPath,
 	Login,
 	registreAdministrador,
 	registreJugador,

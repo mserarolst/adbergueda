@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Page from "../../components/layouts/Page";
-import { useParams } from "react-router-dom";
-import { get } from "../../API/API";
+import { useNavigate, useParams } from "react-router-dom";
+import { get, getCanonicalPath } from "../../API/API";
 import { Box, Card, CardContent, Container, Grid, Typography } from "@mui/material";
 import Caixa from "../../components/utils/Caixa";
 import { motion, AnimatePresence } from "framer-motion";
@@ -55,7 +55,21 @@ function Pagina(props) {
             setLoading(false);
         }
       }, [name]);
-	
+
+    // Si s'obre una subpàgina amb una URL d'un sol nivell (p. ex. /projectes-territorials,
+    // en treure part de la URL o des d'un enllaç antic), redirigim a la seva ruta completa
+    // perquè es mostri amb la plantilla correcta.
+    const navigate = useNavigate();
+    useEffect(() => {
+        const topLevel = props.web?.menu?.map((item) => item.slug);
+        if (!topLevel || !pages?.slug || pages.slug !== name || topLevel.includes(name)) return;
+        let cancelled = false;
+        getCanonicalPath(pages).then((path) => {
+            if (!cancelled && path && path !== name) navigate("/" + path, { replace: true });
+        });
+        return () => { cancelled = true; };
+    }, [props.web, pages, name, navigate]);
+
 	function getGridSize(size) {
         switch (size) {
             case "1":

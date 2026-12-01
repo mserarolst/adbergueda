@@ -49,7 +49,7 @@ function QuartaPagina(props) {
             setPages(result);
         }
         obtenirPages();
-      }, []);
+      }, [quart]);
 
 
     
@@ -101,7 +101,7 @@ function QuartaPagina(props) {
                                                 }}
                                             >
                                                 <a 
-                                                    href={(pagina?.no_link ? null : (pagina?.external_link == "" || pagina?.external_link == null ? pages?.slug+'/'+pagina?.url : pagina.external_link))}
+                                                    href={(pagina?.no_link ? null : (pagina?.external_link == "" || pagina?.external_link == null ? '/'+name+'/'+id+'/'+desc+'/'+quart+'/'+pagina?.url : pagina.external_link))}
                                                     mx={2} 
                                                     display={'flex'} 
                                                     padding={'10px'}

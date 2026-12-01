@@ -7,6 +7,7 @@ import Page from "../layouts/Page";
 import Footer from "../../layouts/public/Footer";
 import XXSS from "./XXSS";
 import PrintIcon from '@mui/icons-material/Print';
+import imprimirOfertes from "./imprimirOfertes";
 export default function Ofertes({ web, pages, isMobile }) {
     const [collapsedJobs, setCollapsedJobs] = useState({});
     const navigate = useNavigate();
@@ -50,7 +51,7 @@ export default function Ofertes({ web, pages, isMobile }) {
                             <Grid item md={12} xs={12}>
                                 <Box sx={{background: 'transparent', height: '50px', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative'}}>
                                     <Typography variant="h1" fontSize={'24px'} fontWeight={500} textAlign={'center'} textTransform={'uppercase'}>{pages.name}</Typography>
-                                    <a class="printableIcon" target="blank" href="https://adbergueda.herokuapp.com/imprimir/ofertes-de-feina.pdf"><PrintIcon htmlColor="#333"/></a>
+                                    <a class="printableIcon" href="#" title="Imprimir ofertes" onClick={(e) => { e.preventDefault(); imprimirOfertes(pages, web?.logo); }}><PrintIcon htmlColor="#333"/></a>
                                 </Box>
                             </Grid>
                             {isMobile ? <></> :
